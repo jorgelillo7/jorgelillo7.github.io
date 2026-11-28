@@ -147,5 +147,53 @@ class StadiumEventsTest(unittest.TestCase):
             feed.build("<html>new layout</html>", CLUB, TODAY)
 
 
+class FetchTest(unittest.TestCase):
+    """Both pages sit behind Cloudflare, which now and then answers GitHub's runners 403."""
+
+    @staticmethod
+    def opener(*answers):
+        calls = []
+
+        class Response:
+            def __init__(self, body):
+                self.body = body
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+            def read(self):
+                return self.body
+
+        def open_(request, timeout):
+            calls.append(request.full_url)
+            answer = answers[len(calls) - 1]
+            if isinstance(answer, int):
+                raise feed.urllib.error.HTTPError(request.full_url, answer, "Forbidden", {}, None)
+            return Response(answer)
+
+        return open_, calls
+
+    def test_a_blocked_request_is_tried_again(self):
+        open_, calls = self.opener(403, 503, b"<html>ok</html>")
+        waits = []
+        self.assertEqual(feed.fetch("https://a/", opener=open_, sleep=waits.append), "<html>ok</html>")
+        self.assertEqual(len(calls), 3)
+        self.assertEqual(len(waits), 2)
+
+    def test_the_last_failure_names_the_page(self):
+        open_, _ = self.opener(403, 403, 403)
+        with self.assertRaisesRegex(RuntimeError, r"https://a/.*403"):
+            feed.fetch("https://a/", opener=open_, sleep=lambda _: None)
+
+    def test_a_missing_page_is_not_retried(self):
+        open_, calls = self.opener(404)
+        with self.assertRaises(RuntimeError):
+            feed.fetch("https://a/", opener=open_, sleep=lambda _: None)
+        self.assertEqual(len(calls), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

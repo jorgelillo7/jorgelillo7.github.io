@@ -18,7 +18,9 @@ import html
 import json
 import re
 import sys
+import time
 import unicodedata
+import urllib.error
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -49,10 +51,28 @@ CLUB_ITEM = re.compile(r'<div class="calendar-item[^"]*">(.*?)(?=<div class="cal
 CLUB_DATE = re.compile(r"(\d{1,2})(?:\s+o\s+\w+\s+(\d{1,2}))?\s+de\s+([a-záéíóú]+)", re.I)
 
 
-def fetch(url):
+# Both pages sit behind Cloudflare, which now and then answers GitHub's runners 403: worth a
+# second and third try, unlike a page that is gone.
+RETRY_STATUSES = {403, 429, 500, 502, 503, 504}
+RETRY_WAITS = (5, 20)
+
+
+def fetch(url, opener=urllib.request.urlopen, sleep=time.sleep):
+    """The page at `url` as text; RuntimeError naming the url once the retries run out."""
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept-Language": "es-ES"})
-    with urllib.request.urlopen(request, timeout=60) as response:
-        return response.read().decode("utf-8", errors="replace")
+    for attempt, wait in enumerate((*RETRY_WAITS, None)):
+        try:
+            with opener(request, timeout=60) as response:
+                return response.read().decode("utf-8", errors="replace")
+        except urllib.error.HTTPError as error:
+            failure = f"HTTP {error.code}"
+            if error.code not in RETRY_STATUSES:
+                wait = None
+        except (urllib.error.URLError, TimeoutError) as error:
+            failure = str(error)
+        if wait is None:
+            raise RuntimeError(f"{url}: {failure} after {attempt + 1} tries")
+        sleep(wait)
 
 
 def text(fragment):
