@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- The hashes must change with the inline script and style below (scripts/check_csp.py). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Th4tXSWjXFwCwPdbq4idtcZHCIJGfBJutmem205ZwNw='; style-src 'sha256-9Cv7Z9Tmzt/vdVhy1e1l8mkbQQ3+a8NqaQI/01FQd4Y='; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-4+SL+7xH4TB6wv9BEWdyEnJdHle83GiReXTkIYv5M3c='; style-src 'sha256-9Cv7Z9Tmzt/vdVhy1e1l8mkbQQ3+a8NqaQI/01FQd4Y='; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>El Gran Llorón · La jornada</title>
 <meta name="description" content="Una jornada de El Gran Llorón compartida desde ¿Quién llora esta jornada?">
@@ -190,8 +190,9 @@ if (!("commandForElement" in HTMLButtonElement.prototype)) {
   document.getElementById("copy").addEventListener("click", e => copy(e.currentTarget, document.getElementById("code")));
 }
 
-const codes = decodeURIComponent(location.hash.slice(1)).split(",").map(decode);
-if (codes.length === 0 || codes.some(d => d === null)) {
+// A code that does not decode (cut off or changed) is left out; the rest still show.
+const codes = decodeURIComponent(location.hash.slice(1)).split(",").map(decode).filter(Boolean);
+if (codes.length === 0) {
   document.getElementById("error").hidden = false;
 } else {
   document.getElementById("meta").textContent = T.week(codes[0].week % 100) + " · " + Math.floor(codes[0].week / 100);
