@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<!-- The hashes must change with the inline script and style below (scripts/check_csp.py). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-4+SL+7xH4TB6wv9BEWdyEnJdHle83GiReXTkIYv5M3c='; style-src 'sha256-9Cv7Z9Tmzt/vdVhy1e1l8mkbQQ3+a8NqaQI/01FQd4Y='; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Gran Llorón · La jornada</title>
+<meta name="description" content="Una jornada de El Gran Llorón compartida desde ¿Quién llora esta jornada?">
+<meta property="og:title" content="El Gran Llorón 😭 La jornada">
+<meta property="og:description" content="Te han pasado su jornada. Mira hasta dónde llegó y con qué equipo.">
+<meta property="og:image" content="https://jorgelillo7.github.io/assets/apps/league-cards.png">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/assets/apps/league-cards.png">
+<style>
+  :root { --ink: #1b1630; --top: #1f4d29; --raised: #2b2340; --cream: #f4f1ea; --muted: #c9c4d8;
+          --gold: #ffc83d; --danger: #ff8a80; --line: rgba(244, 241, 234, .14);
+          --def: #2b6fd6; --fwd: #f2a20c; --wng: #13a06f; --gk: #e05aa8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100dvh; padding: 24px 16px; background: linear-gradient(var(--top), var(--ink)) fixed;
+         color: var(--cream); font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+  main { width: min(100%, 520px); margin: 0 auto; }
+  header { display: flex; gap: 14px; align-items: center; margin-bottom: 18px; }
+  header img { width: 56px; height: 56px; border-radius: 14px; }
+  h1 { font-size: 1.45rem; margin: 0; line-height: 1.2; }
+  .meta { color: var(--muted); font-size: .9rem; }
+  .who { background: var(--raised); border-radius: 16px; padding: 14px 16px; margin-bottom: 14px;
+         border-inline-start: 6px solid var(--kit, var(--gold)); }
+  .who b { font-size: 1.2rem; display: block; }
+  .result { border-radius: 16px; padding: 14px 16px; margin-bottom: 18px; font-weight: 900; font-size: 1.3rem;
+            background: var(--raised); color: var(--cream); }
+  .result.top { background: var(--gold); color: var(--ink); }
+  .result.low { color: var(--danger); }
+  h2 { color: var(--gold); font-size: .95rem; margin: 18px 0 8px; }
+  .squad { display: flex; flex-wrap: wrap; gap: 6px; background: var(--raised); border-radius: 14px; padding: 10px 12px;
+           margin-bottom: 8px; }
+  .squad small { inline-size: 100%; color: var(--muted); }
+  .unit { border-radius: 8px; padding: 2px 8px; font-weight: 800; font-size: .85rem; color: #fff; }
+  .unit.DEF { background: var(--def); } .unit.FWD { background: var(--fwd); color: var(--ink); }
+  .unit.WNG { background: var(--wng); } .unit.GK { background: var(--gk); color: var(--ink); }
+  .unit.cantera { opacity: .6; } .unit.star { outline: 2px solid var(--gold); }
+  table { width: 100%; border-collapse: collapse; background: var(--raised); border-radius: 14px; overflow: hidden; }
+  td, th { padding: 8px 10px; text-align: left; font-size: .92rem; } th { color: var(--muted); font-weight: 600; }
+  tr + tr td { border-top: 1px solid var(--line); }
+  .cta { margin-top: 24px; background: var(--raised); border-radius: 20px; padding: 18px; text-align: center; }
+  .btn { display: block; inline-size: 100%; min-block-size: 48px; padding: 14px; border-radius: 999px; border: 0; font: inherit;
+         background: var(--gold); color: var(--ink); font-weight: 900; text-decoration: none; margin-top: 10px; cursor: pointer; }
+  .btn.alt { background: transparent; color: var(--cream); border: 1px solid var(--line); }
+  .copy { position: relative; display: block; }
+  .tip { display: block; min-block-size: 1.4em; margin-top: 6px; color: var(--gold); font-weight: 700; opacity: 0;
+         transition: opacity .2s; }
+  .tip:not(:empty) { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .tip { transition: none; } }
+  .error { text-align: center; padding: 48px 8px; }
+  footer { text-align: center; margin-top: 18px; font-size: .85rem; } footer a { color: var(--muted); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="/assets/apps/league-cards.png" alt="">
+    <div><h1 id="title">El Gran Llorón</h1><div class="meta" id="meta"></div></div>
+  </header>
+  <div id="content"></div>
+  <div id="error" class="error" hidden>
+    <p data-es="Este enlace no trae una jornada (o ha llegado cortado o cambiado)."
+       data-en="This link has no matchday in it (or it got cut off or changed).">Este enlace no trae una jornada.</p>
+  </div>
+  <div class="cta">
+    <div data-es="Pega el código en El Gran Llorón (Tabla de la jornada → Pegar código de un amigo) y juega contra su equipo real."
+         data-en="Paste the code in El Gran Llorón (Matchday table → Paste a friend's code) and play against their real team.">Pega el código en el juego.</div>
+    <span class="copy" id="copy-box" hidden>
+      <button type="button" class="btn" id="copy" command="--copy" commandfor="code"
+              data-es="Copiar el código" data-en="Copy the code">Copiar el código</button>
+      <span class="tip" role="status"></span>
+    </span>
+    <code id="code" hidden></code>
+    <a class="btn alt" href="https://play.google.com/store/apps/details?id=com.jorgelillo.leaguecards"
+       data-es="Instalar desde Google Play" data-en="Get it on Google Play">Instalar desde Google Play</a>
+  </div>
+  <footer><a href="/privacy/league-cards/" data-es="Política de privacidad" data-en="Privacy policy">Política de privacidad</a></footer>
+</main>
+<script>
+// A matchday travels in the link after #: one or more codes "GL1.<week>.<seat>.<result>.<squads>.<check>",
+// comma-separated, the format of the game's game/chronicle.gd. Decoded here, in the browser: nothing is sent anywhere.
+const es = (navigator.language || "es").toLowerCase().startsWith("es");
+const lang = es ? "es" : "en";
+document.documentElement.lang = lang;
+document.querySelectorAll("[data-" + lang + "]").forEach(el => { el.textContent = el.dataset[lang]; });
+
+const SEATS = {
+  manu: ["ManuPodcast", "Cebollitas FC", "#f39679"], fabio: ["LlorosFabio", "Rayo Entrebirras", "#e86f9c"],
+  lucen: ["excelLucen", "La Luceneta", "#4cc38a"], pablo: ["pabloChanchus", "Los Caídos de la Jornada", "#2ec4b6"],
+  ruben: ["rubenTodoONada", "U.D. La Paja en el Ojo", "#e5b33e"], javi: ["Nostrajavi", "Kairat FC", "#53bdeb"],
+  gafe: ["lillogafe", "Farolillo AI United", "#7ad06b"], guest: ["El Invitado", "Los del Sofá", "#f2f2f2"],
+};
+const RANK = { champion: 6, runner_up: 5, semi: 4, saved: 3, escaped: 2, gran_lloron: 1 };
+const RESULT = es
+  ? { champion: "🏆 Campeón", runner_up: "Subcampeón", semi: "Semifinalista", saved: "Salvado en la repesca",
+      escaped: "Se libra del llanto", gran_lloron: "😭 EL GRAN LLORÓN" }
+  : { champion: "🏆 Champion", runner_up: "Runner-up", semi: "Semi-finalist", saved: "Saved in the repechage",
+      escaped: "Escapes the crying final", gran_lloron: "😭 THE GREAT CRIER" };
+const TYPES = ["DEF", "FWD", "WNG", "GK"];
+const SHORT = { DEF: "DEF", FWD: "DEL", WNG: "EXT", GK: "POR" };
+const STARS = [["El Muro", "DEF"], ["El Candado", "DEF"], ["La Roca", "DEF"], ["El Tanque", "FWD"], ["El Ariete", "FWD"],
+  ["El Bisonte", "FWD"], ["La Flecha", "WNG"], ["El Cohete", "WNG"], ["La Gacela", "WNG"], ["El Pulpo", "GK"],
+  ["La Araña", "GK"], ["El Gato", "GK"]];
+const T = es
+  ? { week: n => "Jornada " + n, asalto: n => "Asalto " + n, table: "La tabla de la jornada", seat: "Mánager", result: "Resultado",
+      squads: "Sus equipos, asalto a asalto", copied: "Copiado", failed: "No se pudo copiar" }
+  : { week: n => "Matchday " + n, asalto: n => "Round " + n, table: "The matchday's table", seat: "Manager", result: "Result",
+      squads: "Their teams, round by round", copied: "Copied", failed: "Copy failed" };
+
+// Godot's String.hash(): djb2 over the code points, as an unsigned 32-bit number.
+function godotHash(text) {
+  let h = 5381;
+  for (const ch of text) h = (Math.imul(h, 33) + ch.codePointAt(0)) >>> 0;
+  return h;
+}
+
+function squad(text) {
+  const out = [];
+  for (const ch of text) {
+    const s = "abcdefghijkl".indexOf(ch);
+    if (s >= 0) { out.push({ type: STARS[s][1], level: 1, star: STARS[s][0] }); continue; }
+    const u = "ABCDEFGHIJKL".indexOf(ch);
+    if (u < 0) return null;
+    out.push({ type: TYPES[Math.floor(u / 3)], level: u % 3, star: "" });
+  }
+  return out;
+}
+
+function decode(code) {
+  const p = code.trim().split(".");
+  if (p.length !== 6 || p[0] !== "GL1" || !(p[3] in RANK) || !(p[2] in SEATS)) return null;
+  if (String(godotHash(p.slice(0, 5).join(".")) % 10000) !== p[5]) return null;
+  const squads = p[4].split("-").filter(Boolean).map(squad);
+  if (squads.some(s => s === null)) return null;
+  return { code: code.trim(), week: Number(p[1]), seat: p[2], result: p[3], squads };
+}
+
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+function renderOne(d) {
+  const content = document.getElementById("content");
+  const [name, house, kit] = SEATS[d.seat];
+  const who = el("div", "who"); who.style.setProperty("--kit", kit);
+  who.appendChild(el("b", null, name)); who.appendChild(el("span", "meta", house)); content.appendChild(who);
+  content.appendChild(el("div", "result" + (RANK[d.result] >= 5 ? " top" : d.result === "gran_lloron" ? " low" : ""), RESULT[d.result]));
+  content.appendChild(el("h2", null, T.squads));
+  d.squads.forEach((s, i) => {
+    const box = el("div", "squad"); box.appendChild(el("small", null, T.asalto(i + 1)));
+    for (const u of s) {
+      const label = u.star ? "★ " + u.star : SHORT[u.type] + (u.level === 2 ? " ×2" : "");
+      box.appendChild(el("span", "unit " + u.type + (u.star ? " star" : u.level === 0 ? " cantera" : ""), label));
+    }
+    content.appendChild(box);
+  });
+}
+
+function renderTable(list) {
+  const content = document.getElementById("content");
+  content.appendChild(el("h2", null, T.table));
+  const table = el("table");
+  const head = el("tr"); ["#", T.seat, T.result].forEach(h => head.appendChild(el("th", null, h))); table.appendChild(head);
+  [...list].sort((a, b) => RANK[b.result] - RANK[a.result]).forEach((d, i) => {
+    const tr = el("tr"); tr.appendChild(el("td", null, i + 1)); tr.appendChild(el("td", null, SEATS[d.seat][0]));
+    tr.appendChild(el("td", null, RESULT[d.result])); table.appendChild(tr);
+  });
+  content.appendChild(table);
+}
+
+const timers = new WeakMap();
+function report(button, ok) {
+  const tip = button.nextElementSibling;
+  clearTimeout(timers.get(button));
+  tip.textContent = "";
+  requestAnimationFrame(() => (tip.textContent = ok ? T.copied : T.failed));
+  timers.set(button, setTimeout(() => { tip.textContent = ""; }, 2000));
+}
+async function copy(button, target) {
+  try { await navigator.clipboard.writeText(target.textContent); report(button, true); }
+  catch { report(button, false); }
+}
+document.addEventListener("command", event => { if (event.command === "--copy") copy(event.source, event.target); }, true);
+if (!("commandForElement" in HTMLButtonElement.prototype)) {
+  // Browsers without Invoker Commands: the same copy on click.
+  document.getElementById("copy").addEventListener("click", e => copy(e.currentTarget, document.getElementById("code")));
+}
+
+// A code that does not decode (cut off or changed) is left out; the rest still show.
+const codes = decodeURIComponent(location.hash.slice(1)).split(",").map(decode).filter(Boolean);
+if (codes.length === 0) {
+  document.getElementById("error").hidden = false;
+} else {
+  document.getElementById("meta").textContent = T.week(codes[0].week % 100) + " · " + Math.floor(codes[0].week / 100);
+  if (codes.length === 1) renderOne(codes[0]); else renderTable(codes);
+  document.getElementById("code").textContent = codes.map(d => d.code).join("\n");
+  document.getElementById("copy-box").hidden = false;
+}
+</script>
+</body>
+</html>
