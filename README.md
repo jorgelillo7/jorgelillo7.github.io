@@ -31,6 +31,7 @@ not installed.
 | `/t/` | ¿Solo quedará uno? · *Last one standing?* (`tournaments`) | A tournament |
 | `/p/` | ¿Quién miente? · *Who's lying?* (`whos-lying`) | An impostor word pack |
 | `/c/` | ¿Te pilla la chancla? · *Will the slipper get you?* (`slipper`) | A slipper challenge |
+| `/j/` | ¿Quién llora esta jornada? 2.0, El Gran Llorón (`engine/league-cards`) | One or more weekly matchday codes (comma-separated): the result and the teams played, or the table |
 
 The letter is part of every link already shared and of the `pathPrefix` in each app's manifest, so it
 never changes. A new app takes a free letter, adds its page here and its entry to `assetlinks.json`.
