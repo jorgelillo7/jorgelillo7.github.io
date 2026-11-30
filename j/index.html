@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- The hashes must change with the inline script and style below (scripts/check_csp.py). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-4+SL+7xH4TB6wv9BEWdyEnJdHle83GiReXTkIYv5M3c='; style-src 'sha256-9Cv7Z9Tmzt/vdVhy1e1l8mkbQQ3+a8NqaQI/01FQd4Y='; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-IodqbxManCTqRybg3R7AdDIzudlOB4A8qTujBhGysms='; style-src 'sha256-9Cv7Z9Tmzt/vdVhy1e1l8mkbQQ3+a8NqaQI/01FQd4Y='; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>El Gran Llorón · La jornada</title>
 <meta name="description" content="Una jornada de El Gran Llorón compartida desde ¿Quién llora esta jornada?">
@@ -69,8 +69,9 @@
        data-en="This link has no matchday in it (or it got cut off or changed).">Este enlace no trae una jornada.</p>
   </div>
   <div class="cta">
-    <div data-es="Pega el código en El Gran Llorón (Tabla de la jornada → Pegar código de un amigo) y juega contra su equipo real."
-         data-en="Paste the code in El Gran Llorón (Matchday table → Paste a friend's code) and play against their real team.">Pega el código en el juego.</div>
+    <div data-es="Ábrelo en El Gran Llorón y juega tu jornada contra su equipo real (o copia el código y vuelve al juego)."
+         data-en="Open it in El Gran Llorón and play your matchday against their real team (or copy the code and go back to the game).">Ábrelo en el juego.</div>
+    <a class="btn" id="open" hidden data-es="Abrir en el juego" data-en="Open in the game">Abrir en el juego</a>
     <span class="copy" id="copy-box" hidden>
       <button type="button" class="btn" id="copy" command="--copy" commandfor="code"
               data-es="Copiar el código" data-en="Copy the code">Copiar el código</button>
@@ -199,6 +200,15 @@ if (codes.length === 0) {
   if (codes.length === 1) renderOne(codes[0]); else renderTable(codes);
   document.getElementById("code").textContent = codes.map(d => d.code).join("\n");
   document.getElementById("copy-box").hidden = false;
+  // On Android the game answers granlloron://jornada/<codes>; without it, Chrome falls back to Play.
+  if (/Android/i.test(navigator.userAgent)) {
+    const play = "https://play.google.com/store/apps/details?id=com.jorgelillo.leaguecards";
+    const open = document.getElementById("open");
+    open.href = "intent://jornada/" + encodeURIComponent(codes.map(d => d.code).join(",")) +
+      "#Intent;scheme=granlloron;package=com.jorgelillo.leaguecards;S.browser_fallback_url=" +
+      encodeURIComponent(play) + ";end";
+    open.hidden = false;
+  }
 }
 </script>
 </body>
