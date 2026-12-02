@@ -6,8 +6,8 @@ Personal site of Jorge Lillo, served by GitHub Pages. Plain static HTML/CSS, no 
 |---|---|
 | `/` · `/en/` | Home in Spanish and English: a profile, every project on one shelf with a filter (apps, games, websites and bots) and the code behind them, experience, education. Each page has a CSP `<meta>` with its inline script's hash (see [Content Security Policy](#content-security-policy)) |
 | `/privacy/<app>/` | Privacy policy for each Android app |
-| `/t/` · `/p/` · `/c/` | Share-link landing pages, one letter per app (see [Share links](#share-links)). Each has a CSP `<meta>` with the hashes of its inline script and style |
-| `/.well-known/assetlinks.json` | Lets Android open those links straight in the app (App Links): one entry per app that shares links |
+| `/t/` · `/p/` · `/c/` · `/j/` | Share-link landing pages, one letter per app (see [Share links](#share-links)). Each has a CSP `<meta>` with the hashes of its inline script and style |
+| `/.well-known/assetlinks.json` | Lets Android open those links straight in the app (App Links): one entry per app that verifies App Links (league-cards' `/j/` opens through `intent://` instead) |
 | `/stadium/events.json` | Feed of the "¿Hay jaleo? Metropolitano" app: upcoming events at the Riyadh Air Metropolitano, rebuilt daily by the **Stadium events** workflow (`scripts/stadium_events.py`) from the stadium's agenda, Atlético de Madrid's fixtures and `scripts/stadium_overrides.json`. Don't edit it by hand |
 | `assets/` | Shared stylesheet (light and dark, linked as `site.css?v=N` from every page that uses it: bump it when classes change), the Instrument Sans font with its OFL licence, `theme.js` (the header's light/dark button, loaded by every page that links the stylesheet, so a pinned scheme holds site-wide), favicons, app icons and `og-card.png` (the 1200×630 share preview of both homes) |
 | `robots.txt` · `sitemap.xml` | The homes and privacy pages are listed for search engines; the share-link pages carry `noindex` instead (blocking them in robots.txt would also hide their link previews). Each URL's `<lastmod>` is the date its content last changed: a policy's "last updated" date, or the day a home's text changed |
@@ -41,8 +41,8 @@ of both `index.html` and `en/index.html`.
 
 Keep `/privacy/<app>/` URLs stable: published Google Play listings and the apps link to them.
 
-When adding an app: add its card to the Apps or Games tab (and its count) in both `index.html` and
-`en/index.html`, its icon to `assets/apps/`, its policy under `privacy/<app>/` (with its `canonical` link), and that
+When adding an app: add its card (one `<li>` in the shelf, with its `data-kind`) to both `index.html` and
+`en/index.html` and redraw the share card (see `CLAUDE.md`), its icon to `assets/apps/`, its policy under `privacy/<app>/` (with its `canonical` link), and that
 policy's URL to `sitemap.xml`.
 
 When neither official page gives a time or competition (a national-team match, say), add it to
