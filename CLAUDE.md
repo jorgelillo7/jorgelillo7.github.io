@@ -29,7 +29,9 @@ A change that looks cosmetic here can break an installed app.
   `scripts/stadium_events.py`, never the JSON. Its fields are a contract with
   installed apps: add fields, never rename or drop one.
 - **The home exists twice.** `index.html` (Spanish) and `en/index.html` change
-  together, including the app counts on the tabs.
+  together, card for card. The filter's counts come from the cards, so a
+  new project is one `<li>` in the shelf of each home, with its `data-kind`
+  (`apps`, `games` or `webs`).
 - **No build step, no dependencies.** Pages serves the tree as committed
   (`.nojekyll`); scripts use the Python standard library only.
 - **A page that is not live yet stays out of `main`.**
