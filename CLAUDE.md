@@ -32,6 +32,10 @@ A change that looks cosmetic here can break an installed app.
   together, card for card. The filter's counts come from the cards, so a
   new project is one `<li>` in the shelf of each home, with its `data-kind`
   (`apps`, `games` or `webs`).
+- **A new project also redraws the share card.** `og-card.png` shows every
+  project's icon, read from the home's shelf: after adding a card, run
+  `python3 scripts/site_share_images.py ~/Projects/jorgelillo7.github.io` from
+  lillorepo (Pillow and fontTools). It also draws the favicon and touch icon.
 - **No build step, no dependencies.** Pages serves the tree as committed
   (`.nojekyll`); scripts use the Python standard library only.
 - **A page that is not live yet stays out of `main`.**
