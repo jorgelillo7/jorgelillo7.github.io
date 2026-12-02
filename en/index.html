@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- The script hash must change with the inline script below (scripts/check_csp.py). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-eJf1kAP4rkTl9YTuCNI5PLNR3AXvcLNnlXDtNvX66Xc='; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-G1kioP1gzUcYhE83qwhdrMbgc2Jr8byfI1Gzn4DlV20='; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jorge Lillo · Backend Chapter Lead</title>
 <meta name="description" content="Jorge Lillo Cobacho: Backend Chapter Lead at Orange Spain. Legacy modernization, cloud migration (OCI, GCP) and Android apps.">
@@ -11,8 +11,9 @@
 <link rel="alternate" hreflang="en" href="https://jorgelillo7.github.io/en/">
 <link rel="canonical" href="https://jorgelillo7.github.io/en/">
 <link rel="alternate" hreflang="x-default" href="https://jorgelillo7.github.io/">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0d1117">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4f6f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101315" media="(prefers-color-scheme: dark)">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
@@ -26,7 +27,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -34,11 +36,7 @@
   <div class="wrap">
     <a class="logo" href="/en/">JL<span>_</span></a>
     <nav class="sections">
-      <a href="#apps">Apps</a>
-      <a href="#games">Games</a>
-      <a href="#webs">Web</a>
-      <a href="#projects">Code</a>
-      <a href="#about">About</a>
+      <a href="#projects-title">Projects</a>
       <a href="#experience">Experience</a>
       <a href="#education">Education</a>
     </nav>
@@ -47,11 +45,16 @@
 </header>
 
 <main class="wrap" id="main">
-  <div class="hero">
-    <p class="prompt">&gt; hi, I'm</p>
+  <div class="hero" id="about">
     <h1>Jorge Lillo Cobacho</h1>
     <p class="role">Backend Chapter Lead at Orange Spain</p>
-    <p class="focus">Legacy modernization · Cloud migration (OCI, GCP) · AI-augmented engineering</p>
+    <ul class="focus"><li>Legacy modernization</li><li>Cloud migration (OCI, GCP)</li><li>AI-augmented engineering</li></ul>
+    <p class="about">I lead the backend chapter modernizing Orange Spain's legacy: applications and Oracle databases on their way to the cloud (OCI, GCP).</p>
+    <p class="about">How I work: get right into the guts of the legacy (data model, permissions, queries) so it can be moved safely.</p>
+    <ul class="tags">
+      <li>Team leadership</li><li>Software architecture</li><li>Oracle Cloud (OCI)</li>
+      <li>Google Cloud</li><li>Oracle Database</li><li>Java</li><li>Kotlin</li><li>Python</li><li>C++</li><li>Claude Code</li>
+    </ul>
     <div class="links">
       <a class="btn" href="https://www.linkedin.com/in/jorgelillo">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
@@ -64,184 +67,156 @@
     </div>
   </div>
 
-  <section id="apps" class="catalog">
-    <h2><span class="pin">📌</span> Android apps and games</h2>
-    <!-- Apps or games, one list at a time (without JavaScript both show, one after the other).
-         #apps and #games in the address open each tab. -->
-    <span id="games" class="anchor"></span>
-    <div class="tabs" role="tablist">
-      <button type="button" role="tab" id="tab-apps" aria-controls="apps-list" aria-selected="true">Apps <span class="n">4</span></button>
-      <button type="button" role="tab" id="tab-games" aria-controls="games-list" aria-selected="false">Games <span class="n">4</span></button>
+  <section id="apps" class="projects" aria-labelledby="projects-title">
+    <span id="games" class="anchor"></span><span id="webs" class="anchor"></span>
+    <div class="section-head">
+      <h2 id="projects-title">Projects</h2>
     </div>
-    <div class="apps" id="apps-list" role="tabpanel" aria-labelledby="tab-apps">
-      <article class="card app">
-        <img src="/assets/apps/christmas-countdown.png" alt="Is it Christmas yet? icon" width="72" height="72">
-        <div>
-          <h3>🎄 Is it Christmas yet? Countdown</h3>
-          <p>Days, hours and sleeps until Christmas, with an advent calendar, a widget and carols. No ads, no tracking.</p>
-          <div class="actions">
-            <a href="https://play.google.com/store/apps/details?id=com.jorgelillo.christmascountdown">Google Play</a>
-            <a href="/privacy/christmas-countdown/">Privacy policy</a>
-          </div>
-        </div>
-      </article>
-      <article class="card app">
-        <img src="/assets/apps/decision-wheel.png" alt="What next? Decision Wheel icon" width="72" height="72">
-        <div>
-          <h3>🎡 What next? Decision Wheel</h3>
-          <p>Spin to decide where to eat or what to do. Avoids recent repeats, with group vetoes and history. No ads, no tracking.</p>
-          <div class="actions">
-            <a href="https://play.google.com/store/apps/details?id=com.jorgelillo.decisionwheel">Google Play</a>
-            <a href="/privacy/decision-wheel/">Privacy policy</a>
-          </div>
-        </div>
-      </article>
-      <article class="card app">
-        <img src="/assets/apps/tournaments.png" alt="Last one standing? icon" width="72" height="72">
-        <div>
-          <h3>👑 Last one standing? Tournaments</h3>
-          <p>Tournaments among friends, for cards, ping-pong or anything: knockout or Swiss, two-sided bracket, history and hall of fame. Moves to another phone with a QR code, no accounts or servers.</p>
-          <div class="actions">
-            <a href="https://play.google.com/store/apps/details?id=com.jorgelillo.tournaments">Google Play</a>
-            <a href="/privacy/tournaments/">Privacy policy</a>
-          </div>
-        </div>
-      </article>
-      <article class="card app">
-        <img src="/assets/apps/stadium-events.png" alt="Busy day? Metropolitano icon" width="72" height="72">
-        <div>
-          <h3>🏟️ Busy day? Metropolitano</h3>
-          <p>For the neighbours of Madrid's Riyadh Air Metropolitano: a match, concert or final there tomorrow? The answer in big letters, a reminder the evening before and a widget, nothing to set up. Data from the stadium's official agenda and Atlético's fixtures. No ads, no location.</p>
-          <div class="actions">
-            <a href="https://play.google.com/store/apps/details?id=com.jorgelillo.stadiumevents">Google Play</a>
-            <a href="/privacy/stadium-events/">Privacy policy</a>
-          </div>
-        </div>
-      </article>
+    <!-- Every project shows by default and without JavaScript; the filter is
+         shown by the script. #apps, #games and #webs in the address press their button. -->
+    <div class="filter" role="group" aria-label="Filter projects" hidden>
+      <button type="button" data-filter="all" aria-pressed="true">All <span class="n"></span></button>
+      <button type="button" data-filter="apps" aria-pressed="false">Apps <span class="n"></span></button>
+      <button type="button" data-filter="games" aria-pressed="false">Games <span class="n"></span></button>
+      <button type="button" data-filter="webs" aria-pressed="false">Websites and bots <span class="n"></span></button>
     </div>
-    <div class="apps" id="games-list" role="tabpanel" aria-labelledby="tab-games">
-      <article class="card app">
-        <img src="/assets/apps/whos-lying.png" alt="Who&#39;s lying? icon" width="72" height="72" loading="lazy">
-        <div>
-          <h3>🕵️ Who's lying? Impostor game</h3>
-          <p>The impostor word game for groups on one phone: three modes, drawing mode and 21 free packs. No ads, no tracking.</p>
-          <div class="actions">
-            <a href="https://play.google.com/store/apps/details?id=com.jorgelillo.whoslying">Google Play</a>
-            <a href="/privacy/whos-lying/">Privacy policy</a>
-          </div>
+    <ul class="shelf">
+      <li class="card project-card" data-kind="apps">
+        <img src="/assets/apps/christmas-countdown.png" alt="Is it Christmas yet? icon" width="64" height="64">
+        <h3>Is it Christmas yet? Countdown</h3>
+        <p class="kind">Android app</p>
+        <p class="desc">Days, hours and sleeps until Christmas, with an advent calendar, a widget and carols. No ads, no tracking.</p>
+        <div class="actions">
+          <a href="https://play.google.com/store/apps/details?id=com.jorgelillo.christmascountdown">Google Play</a>
+          <a href="/privacy/christmas-countdown/">Privacy policy</a>
         </div>
-      </article>
-      <article class="card app">
-        <img src="/assets/apps/league-cards.png" alt="¿Quién llora esta jornada? icon" width="72" height="72" loading="lazy">
-        <div>
-          <h3>😭 ¿Quién llora esta jornada? (Who cries this matchday?)</h3>
-          <p>El Gran Llorón: your fantasy football league's tournament among friends. Sign, fuse, shield and buy out before every clash in a stadium at night; every manager has a power, from Tercera to Champions, and whoever loses most weeps. With the week's matchday to share with the group. In Spanish.</p>
-          <div class="actions">
-            <a href="https://play.google.com/store/apps/details?id=com.jorgelillo.leaguecards">Google Play</a>
-            <a href="/privacy/league-cards/">Privacy policy</a>
-          </div>
+      </li>
+      <li class="card project-card" data-kind="apps">
+        <img src="/assets/apps/decision-wheel.png" alt="What next? Decision Wheel icon" width="64" height="64">
+        <h3>What next? Decision Wheel</h3>
+        <p class="kind">Android app</p>
+        <p class="desc">Spin to decide where to eat or what to do. Avoids recent repeats, with group vetoes and history. No ads, no tracking.</p>
+        <div class="actions">
+          <a href="https://play.google.com/store/apps/details?id=com.jorgelillo.decisionwheel">Google Play</a>
+          <a href="/privacy/decision-wheel/">Privacy policy</a>
         </div>
-      </article>
-      <article class="card app">
-        <img src="/assets/apps/slipper.png" alt="Will the slipper get you? icon" width="72" height="72" loading="lazy">
-        <div>
-          <h3>🩴 Will the slipper get you?</h3>
-          <p>Run from grandma, jump her slippers and steal her croquetas. Combos, sandwiches and skates, a run of the day, slippers to unlock and link challenges with the same run. Pixel art, one finger, no ads.</p>
-          <div class="actions">
-            <a href="https://play.google.com/store/apps/details?id=com.jorgelillo.slipper">Google Play</a>
-            <a href="/privacy/slipper/">Privacy policy</a>
-          </div>
+      </li>
+      <li class="card project-card" data-kind="apps">
+        <img src="/assets/apps/tournaments.png" alt="Last one standing? icon" width="64" height="64">
+        <h3>Last one standing? Tournaments</h3>
+        <p class="kind">Android app</p>
+        <p class="desc">Tournaments among friends, for cards, ping-pong or anything: knockout or Swiss, two-sided bracket, history and hall of fame. Moves to another phone with a QR code, no accounts or servers.</p>
+        <div class="actions">
+          <a href="https://play.google.com/store/apps/details?id=com.jorgelillo.tournaments">Google Play</a>
+          <a href="/privacy/tournaments/">Privacy policy</a>
         </div>
-      </article>
-      <article class="card app">
-        <img src="/assets/apps/summandos.png" alt="Summandos icon" width="72" height="72" loading="lazy">
-        <div>
-          <h3>➕ Summandos</h3>
-          <p>Pick the gate that adds the most and grow your squad of crossbowmen against the skeleton horde. Four ranks, from Recruit (adding and taking away) to Legend (two-step sums), 100 levels with stars and giant bosses every fifth. No ads.</p>
-          <div class="actions">
-            <a href="https://play.google.com/store/apps/details?id=com.jorgelillo.summandos">Google Play</a>
-            <a href="/privacy/summandos/">Privacy policy</a>
-          </div>
+      </li>
+      <li class="card project-card" data-kind="apps">
+        <img src="/assets/apps/stadium-events.png" alt="Busy day? Metropolitano icon" width="64" height="64">
+        <h3>Busy day? Metropolitano</h3>
+        <p class="kind">Android app</p>
+        <p class="desc">For the neighbours of Madrid's Riyadh Air Metropolitano: a match, concert or final there tomorrow? The answer in big letters, a reminder the evening before and a widget, nothing to set up. Data from the stadium's official agenda and Atlético's fixtures. No ads, no location.</p>
+        <div class="actions">
+          <a href="https://play.google.com/store/apps/details?id=com.jorgelillo.stadiumevents">Google Play</a>
+          <a href="/privacy/stadium-events/">Privacy policy</a>
         </div>
-      </article>
-    </div>
-  </section>
-
-  <section id="webs">
-    <h2><span class="pin">📌</span> Websites and bots</h2>
-    <div class="apps">
-      <article class="card app">
-        <img src="/assets/apps/be-water.png" alt="Be Water icon" width="72" height="72" loading="lazy">
-        <div>
-          <h3>Be Water</h3>
-          <p>Open catalog of Spain's bottled waters: composition, origin, similar waters, and label photos that an AI reads and fills in.</p>
-          <div class="actions">
-            <a href="https://be-water-lzqhg7kcoa-no.a.run.app">Open</a>
-            <a href="https://github.com/jorgelillo7/lillorepo/tree/master/packages/be_water">Code</a>
-          </div>
+      </li>
+      <li class="card project-card" data-kind="games">
+        <img src="/assets/apps/whos-lying.png" alt="Who&#39;s lying? icon" width="64" height="64" loading="lazy">
+        <h3>Who's lying? Impostor game</h3>
+        <p class="kind">Android game</p>
+        <p class="desc">The impostor word game for groups on one phone: three modes, drawing mode and 21 free packs. No ads, no tracking.</p>
+        <div class="actions">
+          <a href="https://play.google.com/store/apps/details?id=com.jorgelillo.whoslying">Google Play</a>
+          <a href="/privacy/whos-lying/">Privacy policy</a>
         </div>
-      </article>
-      <article class="card app">
-        <img src="/assets/apps/biwenger-tools.png" alt="Biwenger Tools icon" width="72" height="72" loading="lazy">
-        <div>
-          <h3>Biwenger Tools</h3>
-          <p>Everything about our Biwenger fantasy league: announcements, hall of fame, market, activity and gossip, plus a Telegram bot that analyses the team and bids by itself.</p>
-          <div class="actions">
-            <a href="https://biwenger-summary-pjpqofuevq-no.a.run.app/">Open</a>
-            <a href="https://github.com/jorgelillo7/lillorepo/tree/master/packages/biwenger_tools">Code</a>
-          </div>
+      </li>
+      <li class="card project-card" data-kind="games">
+        <img src="/assets/apps/league-cards.png" alt="¿Quién llora esta jornada? icon" width="64" height="64" loading="lazy">
+        <h3>¿Quién llora esta jornada? (Who cries this matchday?)</h3>
+        <p class="kind">Android game</p>
+        <p class="desc">El Gran Llorón: your fantasy football league's tournament among friends. Sign, fuse, shield and buy out before every clash in a stadium at night; every manager has a power, from Tercera to Champions, and whoever loses most weeps. With the week's matchday to share with the group. In Spanish.</p>
+        <div class="actions">
+          <a href="https://play.google.com/store/apps/details?id=com.jorgelillo.leaguecards">Google Play</a>
+          <a href="/privacy/league-cards/">Privacy policy</a>
         </div>
-      </article>
-      <article class="card app">
-        <img src="/assets/apps/chucknorris-bot.png" alt="Chuck Norris Bot icon" width="72" height="72" loading="lazy">
-        <div>
-          <h3>Chuck Norris Bot</h3>
-          <p>Telegram bot with Chuck Norris facts. Born in 2015 on Node and Heroku; brought back in 2026 on Cloud Run.</p>
-          <div class="actions">
-            <a href="https://chucknorris-bot-pjpqofuevq-no.a.run.app">Open</a>
-            <a href="https://github.com/jorgelillo7/lillorepo/tree/master/packages/chucknorris_bot">Code</a>
-          </div>
+      </li>
+      <li class="card project-card" data-kind="games">
+        <img src="/assets/apps/slipper.png" alt="Will the slipper get you? icon" width="64" height="64" loading="lazy">
+        <h3>Will the slipper get you?</h3>
+        <p class="kind">Android game</p>
+        <p class="desc">Run from grandma, jump her slippers and steal her croquetas. Combos, sandwiches and skates, a run of the day, slippers to unlock and link challenges with the same run. Pixel art, one finger, no ads.</p>
+        <div class="actions">
+          <a href="https://play.google.com/store/apps/details?id=com.jorgelillo.slipper">Google Play</a>
+          <a href="/privacy/slipper/">Privacy policy</a>
         </div>
-      </article>
-      <article class="card app">
-        <img src="/assets/apps/interactive-fiction.png" alt="Interactive stories icon" width="72" height="72" loading="lazy">
-        <div>
-          <h3>Interactive stories</h3>
-          <p>Web reader for interactive fiction: you decide what happens, progress saves itself, and the ending's code carries over from one chapter to the next. On Cloudflare Workers.</p>
-          <ul class="stories">
+      </li>
+      <li class="card project-card" data-kind="games">
+        <img src="/assets/apps/summandos.png" alt="Summandos icon" width="64" height="64" loading="lazy">
+        <h3>Summandos</h3>
+        <p class="kind">Android game</p>
+        <p class="desc">Pick the gate that adds the most and grow your squad of crossbowmen against the skeleton horde. Four ranks, from Recruit (adding and taking away) to Legend (two-step sums), 100 levels with stars and giant bosses every fifth. No ads.</p>
+        <div class="actions">
+          <a href="https://play.google.com/store/apps/details?id=com.jorgelillo.summandos">Google Play</a>
+          <a href="/privacy/summandos/">Privacy policy</a>
+        </div>
+      </li>
+      <li class="card project-card" data-kind="webs">
+        <img src="/assets/apps/be-water.png" alt="Be Water icon" width="64" height="64" loading="lazy">
+        <h3>Be Water</h3>
+        <p class="kind">Website</p>
+        <p class="desc">Open catalog of Spain's bottled waters: composition, origin, similar waters, and label photos that an AI reads and fills in.</p>
+        <div class="actions">
+          <a href="https://be-water-lzqhg7kcoa-no.a.run.app">Open</a>
+          <a href="https://github.com/jorgelillo7/lillorepo/tree/master/packages/be_water">Code</a>
+        </div>
+      </li>
+      <li class="card project-card" data-kind="webs">
+        <img src="/assets/apps/biwenger-tools.png" alt="Biwenger Tools icon" width="64" height="64" loading="lazy">
+        <h3>Biwenger Tools</h3>
+        <p class="kind">Website and Telegram bot</p>
+        <p class="desc">Everything about our Biwenger fantasy league: announcements, hall of fame, market, activity and gossip, plus a Telegram bot that analyses the team and bids by itself.</p>
+        <div class="actions">
+          <a href="https://biwenger-summary-pjpqofuevq-no.a.run.app/">Open</a>
+          <a href="https://github.com/jorgelillo7/lillorepo/tree/master/packages/biwenger_tools">Code</a>
+        </div>
+      </li>
+      <li class="card project-card" data-kind="webs">
+        <img src="/assets/apps/chucknorris-bot.png" alt="Chuck Norris Bot icon" width="64" height="64" loading="lazy">
+        <h3>Chuck Norris Bot</h3>
+        <p class="kind">Telegram bot</p>
+        <p class="desc">Telegram bot with Chuck Norris facts. Born in 2015 on Node and Heroku; brought back in 2026 on Cloud Run.</p>
+        <div class="actions">
+          <a href="https://chucknorris-bot-pjpqofuevq-no.a.run.app">Open</a>
+          <a href="https://github.com/jorgelillo7/lillorepo/tree/master/packages/chucknorris_bot">Code</a>
+        </div>
+      </li>
+      <li class="card project-card" data-kind="webs">
+        <img src="/assets/apps/interactive-fiction.png" alt="Interactive stories icon" width="64" height="64" loading="lazy">
+        <h3>Interactive stories</h3>
+        <p class="kind">Website</p>
+        <p class="desc">Web reader for interactive fiction: you decide what happens, progress saves itself, and the ending's code carries over from one chapter to the next. On Cloudflare Workers.</p>
+        <ul class="stories">
             <li><a href="https://interactive-fiction.jorgelillo.workers.dev/#/capitulos/samantha">Samantha</a> · chapter-by-chapter survival horror · written by <a href="https://www.linkedin.com/in/alberto-mercado-domingo-8a588a99">Alberto Mercado</a></li>
           </ul>
-          <div class="actions">
-            <a href="https://interactive-fiction.jorgelillo.workers.dev">Open</a>
-            <a href="https://github.com/jorgelillo7/lillorepo/tree/master/packages/interactive_fiction">Code</a>
-          </div>
+        <div class="actions">
+          <a href="https://interactive-fiction.jorgelillo.workers.dev">Open</a>
+          <a href="https://github.com/jorgelillo7/lillorepo/tree/master/packages/interactive_fiction">Code</a>
         </div>
-      </article>
-    </div>
-  </section>
-
-  <section id="projects">
-    <h2>Code</h2>
-    <div class="grid">
-      <article class="card project">
+      </li>
+    </ul>
+    <div class="code" id="projects">
+      <div class="card">
+        <p class="label">The code</p>
         <h3><a href="https://github.com/jorgelillo7/lillorepo">lillorepo</a></h3>
         <p>Personal monorepo in production on Google Cloud and Cloudflare: Telegram bots, web services and scheduled jobs on Cloud Run and Firestore, websites on Cloudflare Workers, with photo recognition powered by Gemini. Built with Claude Code and subagents, spec-first with OpenSpec, Bazel and CI/CD on GitHub Actions.</p>
-      </article>
-      <article class="card project">
+      </div>
+      <div class="card">
+        <p class="label">The code</p>
         <h3><a href="https://github.com/jorgelillo7/lillo-android-apps">lillo-android-apps</a></h3>
         <p>My Android apps in Kotlin and Jetpack Compose: shared modules, Gradle convention plugins and Google Play publishing.</p>
-      </article>
+      </div>
     </div>
-  </section>
-
-  <section id="about">
-    <h2>About</h2>
-    <p>I lead the backend chapter modernizing Orange Spain's legacy: applications and Oracle databases on their way to the cloud (OCI, GCP).</p>
-    <p>How I work: get right into the guts of the legacy (data model, permissions, queries) so it can be moved safely.</p>
-    <ul class="tags">
-      <li>Team leadership</li><li>Software architecture</li><li>Oracle Cloud (OCI)</li>
-      <li>Google Cloud</li><li>Oracle Database</li><li>Java</li><li>Kotlin</li><li>Python</li><li>C++</li><li>Claude Code</li>
-    </ul>
   </section>
 
   <section id="experience">
@@ -339,27 +314,25 @@
   <div class="wrap">Jorge Lillo · <a href="https://www.linkedin.com/in/jorgelillo">LinkedIn</a> · <a href="https://github.com/jorgelillo7">GitHub</a></div>
 </footer>
 <script>
-// Apps / games tabs: one list at a time; #games (the menu link) opens the games.
+// One filter over the project shelf: counts from the cards, the address's
+// #apps, #games or #webs presses its button.
 (() => {
-  const tabs = [...document.querySelectorAll('.catalog [role="tab"]')];
-  const show = id => tabs.forEach(t => {
-    const on = t.id === "tab-" + id;
-    t.setAttribute("aria-selected", on);
-    t.tabIndex = on ? 0 : -1;
-    document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
-  });
-  tabs.forEach(t => t.addEventListener("click", () => show(t.id.slice(4))));
-  // Arrow keys move between the tabs, as the tab pattern promises.
-  tabs.forEach((t, i) => t.addEventListener("keydown", e => {
-    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-    if (!step) return;
-    const next = tabs[(i + step + tabs.length) % tabs.length];
-    show(next.id.slice(4));
-    next.focus();
-  }));
-  const fromHash = () => { if (location.hash === "#games") { show("games"); document.getElementById("apps").scrollIntoView(); } else if (location.hash === "#apps") show("apps"); };
+  const group = document.querySelector(".filter");
+  const buttons = [...group.querySelectorAll("button")];
+  const cards = [...document.querySelectorAll(".shelf > li")];
+  const count = kind => cards.filter(c => kind === "all" || c.dataset.kind === kind).length;
+  buttons.forEach(b => { b.querySelector(".n").textContent = count(b.dataset.filter); });
+  const show = kind => {
+    buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.filter === kind)));
+    cards.forEach(c => { c.hidden = kind !== "all" && c.dataset.kind !== kind; });
+  };
+  buttons.forEach(b => b.addEventListener("click", () => show(b.dataset.filter)));
+  const fromHash = () => {
+    const kind = { "#apps": "apps", "#games": "games", "#webs": "webs" }[location.hash];
+    if (kind) { show(kind); document.getElementById("apps").scrollIntoView(); }
+  };
   window.addEventListener("hashchange", fromHash);
-  show("apps");
+  group.hidden = false;
   fromHash();
 })();
 </script>

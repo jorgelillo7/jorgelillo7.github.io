@@ -4,12 +4,12 @@ Personal site of Jorge Lillo, served by GitHub Pages. Plain static HTML/CSS, no 
 
 | Path | Content |
 |---|---|
-| `/` · `/en/` | Home in Spanish and English: Android apps and games, websites and bots, code, about, experience, education. Each page has a CSP `<meta>` with its inline script's hash (see [Content Security Policy](#content-security-policy)) |
+| `/` · `/en/` | Home in Spanish and English: a profile, every project on one shelf with a filter (apps, games, websites and bots) and the code behind them, experience, education. Each page has a CSP `<meta>` with its inline script's hash (see [Content Security Policy](#content-security-policy)) |
 | `/privacy/<app>/` | Privacy policy for each Android app |
 | `/t/` · `/p/` · `/c/` | Share-link landing pages, one letter per app (see [Share links](#share-links)). Each has a CSP `<meta>` with the hashes of its inline script and style |
 | `/.well-known/assetlinks.json` | Lets Android open those links straight in the app (App Links): one entry per app that shares links |
 | `/stadium/events.json` | Feed of the "¿Hay jaleo? Metropolitano" app: upcoming events at the Riyadh Air Metropolitano, rebuilt daily by the **Stadium events** workflow (`scripts/stadium_events.py`) from the stadium's agenda, Atlético de Madrid's fixtures and `scripts/stadium_overrides.json`. Don't edit it by hand |
-| `assets/` | Shared stylesheet, favicons, app icons and `og-card.png` (the 1200×630 share preview of both homes) |
+| `assets/` | Shared stylesheet (light and dark, linked as `site.css?v=N` from every page that uses it: bump it when classes change), the Instrument Sans font with its OFL licence, favicons, app icons and `og-card.png` (the 1200×630 share preview of both homes) |
 | `robots.txt` · `sitemap.xml` | The homes and privacy pages are listed for search engines; the share-link pages carry `noindex` instead (blocking them in robots.txt would also hide their link previews). Each URL's `<lastmod>` is the date its content last changed: a policy's "last updated" date, or the day a home's text changed |
 
 ## Content Security Policy
