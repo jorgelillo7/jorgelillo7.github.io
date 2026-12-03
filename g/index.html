@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<!-- The hashes must change with the inline script and style below (scripts/check_csp.py). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-F3Pw2ZPDuuO+K7AOLAirvzZMydIrnoYB6kpwKFAac9c='; style-src 'sha256-zP5Gn0DPRBf5gtER5Hu2en3rs/mTV3jVyVjUmNlapeU='; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Hoyo en uno? · Una ronda</title>
+<meta name="description" content="Una ronda de ¿Hoyo en uno? compartida desde el juego.">
+<meta property="og:title" content="⛳ ¿Hoyo en uno? · Compite con mi fantasma">
+<meta property="og:description" content="Te han mandado su ronda de hoy. Juega los mismos tres hoyos contra su fantasma.">
+<meta property="og:image" content="https://jorgelillo7.github.io/assets/apps/minigolf.png">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="/assets/apps/minigolf.png">
+<style>
+  :root { --ink: #2b2540; --sky: #8fd3f4; --horizon: #fde9c9; --card: #fff8ec; --line: #e6d6c4;
+          --muted: #5c5470; --gold: #ffd23f; --meadow: #22b8a7; --coast: #ff6f59; --sierra: #8b6fe8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100dvh; padding: 24px 16px; background: linear-gradient(var(--sky), var(--horizon)) fixed;
+         color: var(--ink); font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+  main { width: min(100%, 520px); margin: 0 auto; }
+  header { display: flex; gap: 14px; align-items: center; margin-bottom: 18px; }
+  header img { width: 56px; height: 56px; border-radius: 14px; }
+  h1 { font-size: 1.45rem; margin: 0; line-height: 1.2; }
+  .meta { color: var(--muted); font-size: .9rem; }
+  .who { background: var(--card); border-radius: 16px; padding: 14px 16px; margin-bottom: 14px;
+         display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .who b { font-size: 1.2rem; overflow-wrap: anywhere; }
+  .total { font-weight: 900; font-size: 1.5rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 14px; overflow: hidden; }
+  td, th { padding: 10px 12px; text-align: start; font-size: .95rem; }
+  th { color: var(--muted); font-weight: 600; }
+  td.num, th.num { text-align: end; font-variant-numeric: tabular-nums; }
+  tr + tr td { border-top: 1px solid var(--line); }
+  .hole { border-inline-start: 6px solid var(--stripe, var(--meadow)); }
+  .hole small { display: block; color: var(--muted); }
+  .cta { margin-top: 24px; background: var(--card); border-radius: 20px; padding: 18px; text-align: center; }
+  .btn { display: block; inline-size: 100%; min-block-size: 48px; padding: 14px; border-radius: 999px; border: 0; font: inherit;
+         background: var(--ink); color: var(--card); font-weight: 900; text-decoration: none; margin-top: 10px; cursor: pointer; }
+  .btn.alt { background: transparent; color: var(--ink); border: 2px solid var(--ink); }
+  .copy { position: relative; display: block; }
+  .tip { display: block; min-block-size: 1.4em; margin-top: 6px; color: var(--ink); font-weight: 700; opacity: 0;
+         transition: opacity .2s; }
+  .tip:not(:empty) { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .tip { transition: none; } }
+  .error { text-align: center; padding: 48px 8px; background: var(--card); border-radius: 16px; }
+  footer { text-align: center; margin-top: 18px; font-size: .85rem; } footer a { color: var(--ink); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="/assets/apps/minigolf.png" alt="">
+    <div><h1 data-es="¿Hoyo en uno?" data-en="Putt Dash">¿Hoyo en uno?</h1><div class="meta" id="meta"></div></div>
+  </header>
+  <div id="content"></div>
+  <div id="error" class="error" hidden>
+    <p data-es="Este enlace no trae una ronda (o ha llegado cortado o cambiado)."
+       data-en="This link has no round in it (or it got cut off or changed).">Este enlace no trae una ronda.</p>
+  </div>
+  <div class="cta">
+    <div data-es="Copia el código, abre ¿Hoyo en uno? y pulsa «Pegar resultado»: juegas los mismos hoyos contra su fantasma."
+         data-en="Copy the code, open Putt Dash and tap “Paste a result”: you play the same holes against their ghost.">Copia el código y pégalo en el juego.</div>
+    <span class="copy" id="copy-box" hidden>
+      <button type="button" class="btn" id="copy" command="--copy" commandfor="code"
+              data-es="Copiar el código" data-en="Copy the code">Copiar el código</button>
+      <span class="tip" role="status"></span>
+    </span>
+    <code id="code" hidden></code>
+    <a class="btn alt" href="https://play.google.com/store/apps/details?id=com.jorgelillo.minigolf"
+       data-es="Instalar desde Google Play" data-en="Get it on Google Play">Instalar desde Google Play</a>
+  </div>
+  <footer><a href="/privacy/minigolf/" data-es="Política de privacidad" data-en="Privacy policy">Política de privacidad</a></footer>
+</main>
+<script>
+// A round travels in the link after #: "PD1" + URL-safe base64 of [inflated size u16, FNV-1a u32,
+// zlib data], the format of the game's game/share_code.gd. Decoded here, in the browser: nothing is sent anywhere.
+const es = (navigator.language || "es").toLowerCase().startsWith("es");
+const lang = es ? "es" : "en";
+document.documentElement.lang = lang;
+document.querySelectorAll("[data-" + lang + "]").forEach(el => { el.textContent = el.dataset[lang]; });
+
+// game/courses.gd, in order: a code names a hole by its index in this list.
+const COURSES = [
+  { stripe: "var(--meadow)", es: "Pradera", en: "Meadow", holes: [["Primer golpe", "First putt"], ["A la banda", "Bank shot"],
+    ["La loma", "The hill"], ["Tambores", "Drums"], ["La ese", "S-bend"], ["El molino", "The windmill"]] },
+  { stripe: "var(--coast)", es: "Costa", en: "Coast", holes: [["Bunker", "Sand trap"], ["La pasarela", "Boardwalk"],
+    ["Turbo", "Boost"], ["El salto", "The jump"], ["El faro", "Lighthouse"], ["La compuerta", "Sluice gate"]] },
+  { stripe: "var(--sierra)", es: "Sierra", en: "Sierra", holes: [["Pista de hielo", "Ice rink"], ["Bancales", "Terraces"],
+    ["Gran salto", "Big jump"], ["Puerta helada", "Frozen gate"], ["Zigzag", "Switchbacks"], ["La cumbre", "Summit"]] },
+];
+const HOLES = COURSES.flatMap(c => c.holes.map((h, n) => ({ course: c, name: es ? h[0] : h[1], number: n + 1 })));
+const PREFIX = "PD1", MAX_CODE_CHARS = 12000, MAX_INFLATED = 32768, MAX_TICKS = 60 * 60 * 10, MAX_STROKES = 99;
+const ROUND_HOLES = 3, NAME_CHARS = 12, TICKS_PER_SECOND = 60, GHOST_ESCAPE = -128, GHOST_MAX_SAMPLES = 1200;
+const T = es
+  ? { hole: "Hoyo", time: "Tiempo", strokes: "Golpes", total: "Total", copied: "Copiado", failed: "No se pudo copiar" }
+  : { hole: "Hole", time: "Time", strokes: "Strokes", total: "Total", copied: "Copied", failed: "Copy failed" };
+
+const seconds = ticks => (ticks / TICKS_PER_SECOND).toFixed(1).replace(".", es ? "," : ".") + " s";
+
+function fromBase64url(text) {
+  if (text.length % 4 === 1 || !/^[A-Za-z0-9_-]*$/.test(text)) return null;
+  const binary = atob(text.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - text.length % 4) % 4));
+  return Uint8Array.from(binary, ch => ch.charCodeAt(0));
+}
+
+function fnv1a(bytes) {
+  let h = 2166136261;
+  for (const b of bytes) h = Math.imul(h ^ b, 16777619) >>> 0;
+  return h;
+}
+
+// Inflates zlib data, refusing to produce more than `limit` bytes.
+async function inflate(bytes, limit) {
+  const reader = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate")).getReader();
+  const parts = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.length;
+    if (size > limit) { reader.cancel(); return null; }
+    parts.push(value);
+  }
+  const out = new Uint8Array(size);
+  let at = 0;
+  for (const p of parts) { out.set(p, at); at += p.length; }
+  return out;
+}
+
+// A ghost (game/ghost.gd): a u16 sample count, then per axis a signed byte delta, or the escape
+// byte followed by an s16. Returns where it ends, or -1 when it is cut short.
+function skipGhost(view, at) {
+  if (at + 2 > view.byteLength) return -1;
+  const count = view.getUint16(at, true);
+  if (count > GHOST_MAX_SAMPLES) return -1;
+  at += 2;
+  for (let i = 0; i < count * 3; i++) {
+    if (at >= view.byteLength) return -1;
+    const d = view.getInt8(at++);
+    if (d === GHOST_ESCAPE) { if (at + 2 > view.byteLength) return -1; at += 2; }
+  }
+  return at;
+}
+
+function cleanName(text) {
+  let out = "";
+  for (const ch of text.trim()) {
+    const c = ch.codePointAt(0);
+    if (c >= 32 && c !== 127 && c !== 0xfffd && [...out].length < NAME_CHARS) out += ch;
+  }
+  return out.trim() || "?";
+}
+
+// The round in `code`, or null when anything in it is out of shape (the game's own checks).
+async function decode(code) {
+  if (!code.startsWith(PREFIX) || code.length > MAX_CODE_CHARS || code.length < PREFIX.length + 8) return null;
+  const raw = fromBase64url(code.slice(PREFIX.length));
+  if (!raw || raw.length < 7) return null;
+  const head = new DataView(raw.buffer);
+  const expected = head.getUint16(0, true);
+  if (expected > MAX_INFLATED || expected < 12) return null;
+  const packed = raw.slice(6);
+  if (head.getUint32(2, true) !== fnv1a(packed)) return null;
+  let b;
+  try { b = await inflate(packed, MAX_INFLATED); } catch { return null; }
+  if (!b || b.length !== expected || b[0] !== 1) return null;
+  const v = new DataView(b.buffer);
+  const day = v.getUint32(1, true);
+  let at = 9;
+  const nameSize = b[at++];
+  if (nameSize === 0 || nameSize > NAME_CHARS * 4 || at + nameSize + 3 > b.length) return null;
+  const name = cleanName(new TextDecoder().decode(b.slice(at, at + nameSize)));
+  at += nameSize + 2;   // the avatar and ball colour, not drawn here
+  const count = b[at++];
+  if (count < 1 || count > ROUND_HOLES) return null;
+  const holes = [];
+  for (let i = 0; i < count; i++) {
+    if (at + 4 > b.length) return null;
+    const index = b[at], ticks = v.getUint16(at + 1, true), strokes = b[at + 3];
+    at += 4;
+    if (index >= HOLES.length || ticks < 1 || ticks > MAX_TICKS || strokes < 1 || strokes > MAX_STROKES) return null;
+    at = skipGhost(v, at);
+    if (at < 0) return null;
+    holes.push({ hole: HOLES[index], ticks, strokes });
+  }
+  if (at !== b.length) return null;
+  return { code, day, name, holes };
+}
+
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+function render(run) {
+  const date = new Date(run.day * 86400000);
+  document.getElementById("meta").textContent =
+    date.toLocaleDateString(lang, { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
+  const content = document.getElementById("content");
+  const who = el("div", "who");
+  who.appendChild(el("b", null, run.name));
+  who.appendChild(el("span", "total", seconds(run.holes.reduce((sum, h) => sum + h.ticks, 0))));
+  content.appendChild(who);
+  const table = el("table");
+  const head = el("tr");
+  head.appendChild(el("th", null, T.hole));
+  head.appendChild(el("th", "num", T.time));
+  head.appendChild(el("th", "num", T.strokes));
+  table.appendChild(head);
+  for (const h of run.holes) {
+    const tr = el("tr");
+    const cell = el("td", "hole", h.hole.name);
+    cell.style.setProperty("--stripe", h.hole.course.stripe);
+    cell.appendChild(el("small", null, h.hole.course[lang] + " · " + h.hole.number));
+    tr.appendChild(cell);
+    tr.appendChild(el("td", "num", seconds(h.ticks)));
+    tr.appendChild(el("td", "num", h.strokes));
+    table.appendChild(tr);
+  }
+  content.appendChild(table);
+  document.getElementById("code").textContent = run.code;
+  document.getElementById("copy-box").hidden = false;
+}
+
+const timers = new WeakMap();
+let lastMessage = "";
+function report(button, ok) {
+  const tip = button.nextElementSibling;
+  clearTimeout(timers.get(button));
+  tip.textContent = "";
+  let message = ok ? T.copied : T.failed;
+  if (message === lastMessage) message += " ";
+  lastMessage = message;
+  requestAnimationFrame(() => (tip.textContent = message));
+  timers.set(button, setTimeout(() => { tip.textContent = ""; }, 2000));
+}
+async function copy(button, target) {
+  try { await navigator.clipboard.writeText(target.textContent); report(button, true); }
+  catch { report(button, false); }
+}
+if ("CommandEvent" in window) {
+  document.addEventListener("command", event => { if (event.command === "--copy") copy(event.source, event.target); }, true);
+} else {
+  // Browsers without Invoker Commands: the same copy on click.
+  document.getElementById("copy").addEventListener("click", e => copy(e.currentTarget, document.getElementById("code")));
+}
+
+let hash = location.hash.slice(1);
+try { hash = decodeURIComponent(hash); } catch { /* a stray % in a pasted link: read it as it is */ }
+const found = hash.match(/PD1[A-Za-z0-9_-]+/);
+(found ? decode(found[0]) : Promise.resolve(null)).then(run => {
+  if (run) render(run); else document.getElementById("error").hidden = false;
+});
+</script>
+</body>
+</html>
