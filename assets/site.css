@@ -154,7 +154,13 @@ h2 { font-weight: 700; font-stretch: 75%; font-size: clamp(1.75rem, 4vw, 2.25rem
 .project-card h3 { margin: 0.25rem 0 0; font-size: 1.125rem; line-height: 1.3; }
 .project-card .kind { margin: 0; font-size: 0.8125rem; font-weight: 600; color: var(--muted); }
 .project-card p.desc { margin: 0; color: var(--ink-2); font-size: 0.9375rem; }
-.project-card .stories { margin: 0; padding-left: 1.125rem; color: var(--ink-2); font-size: 0.9375rem; }
+/* The series a reader holds: one row each, with its own small icon, under the project's. */
+.project-card .stories { display: grid; gap: 0.625rem; margin: 0.25rem 0 0; padding: 0.75rem 0 0; border-top: 1px solid var(--line); list-style: none; font-size: 0.9375rem; }
+.project-card .stories li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.625rem; align-items: start; }
+.project-card .stories img { width: 32px; height: 32px; border-radius: 8px; margin-top: 0.1875rem; box-shadow: 0 0 0 1px var(--line-strong); }
+.project-card .stories p { margin: 0; }
+.project-card .stories .name { display: block; width: fit-content; font-weight: 600; }
+.project-card .stories span { display: block; color: var(--muted); font-size: 0.875rem; line-height: 1.45; }
 .project-card .actions { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-top: auto; padding-top: 0.5rem; font-size: 0.9375rem; font-weight: 600; }
 .code { display: grid; gap: 1rem; margin-top: 1.5rem; scroll-margin-top: 4rem; }
 @media (min-width: 40rem) { .code { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

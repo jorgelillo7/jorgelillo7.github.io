@@ -38,7 +38,9 @@ The letter is part of every link already shared and of the `pathPrefix` in each 
 never changes. A new app takes a free letter, adds its page here and its entry to `assetlinks.json`.
 
 When the interactive fiction reader publishes a new story, add it to the list in the Historias card
-of both `index.html` and `en/index.html`.
+of both `index.html` and `en/index.html`: one `<li>` in `ul.stories`, with the series' own small icon
+(96 px, in `assets/apps/`), its name linked to its share page (`/leer/<series>/`) and one line saying
+what it is and who wrote it.
 
 Keep `/privacy/<app>/` URLs stable: published Google Play listings and the apps link to them.
 
