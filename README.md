@@ -53,7 +53,8 @@ the events of the next 7 days that still have no time, and closes it once none i
 
 Keep `/stadium/events.json` stable too: installed apps read it. If the workflow fails, a source page
 changed its layout: fix `scripts/stadium_events.py`, run `python3 scripts/test_stadium_events.py`, and the
-next run publishes again (the last good file stays meanwhile).
+next run publishes again (the last good file stays meanwhile). A 403 from Cloudflare is not a failure: the
+scheduled run then starts one more run, from another runner, and only that one can fail.
 
 Preview locally: `python3 -m http.server 8765` and open http://127.0.0.1:8765/.
 
