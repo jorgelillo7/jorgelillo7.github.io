@@ -18,7 +18,7 @@ A change that looks cosmetic here can break an installed app.
 |---|---|---|
 | `/privacy/<app>/` | Google Play listings and each app's About sheet | The listing's policy link; Play can suspend the app |
 | `/.well-known/assetlinks.json` | Android, to verify App Links | Shared links stop opening the app |
-| `/t/` `/p/` `/c/` `/j/` | Links already shared by users (data in the `#` fragment) | Every link shared so far |
+| `/t/` `/p/` `/c/` | Links already shared by users (data in the `#` fragment) | Every link shared so far |
 | `/stadium/events.json` | The installed "¿Hay jaleo? Metropolitano" app | The app's events, reminders and widget |
 
 ## Ground rules
