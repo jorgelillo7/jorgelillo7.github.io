@@ -40,5 +40,17 @@
         "55:D5:57:68:F5:C6:14:F4:54:5C:62:FE:53:45:F7:A7:2D:CE:44:0D:9F:83:EF:A1:FB:D6:7A:5B:0D:D9:43:E2"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.jorgelillo.minigolf",
+      "sha256_cert_fingerprints": [
+        "F4:2C:02:5E:BA:B0:37:A0:B2:E1:DD:EB:71:28:38:29:D9:DC:F3:8F:30:0F:AC:65:2E:B5:D8:F6:8A:70:B6:61"
+      ]
+    }
   }
 ]
