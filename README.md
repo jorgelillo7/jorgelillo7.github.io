@@ -31,7 +31,7 @@ not installed.
 | `/t/` | ¿Solo quedará uno? · *Last one standing?* (`tournaments`) | A tournament |
 | `/p/` | ¿Quién miente? · *Who's lying?* (`whos-lying`) | An impostor word pack |
 | `/c/` | ¿Te pilla la chancla? · *Will the slipper get you?* (`slipper`) | A slipper challenge |
-| `/g/` | ¿Hoyo en uno? · *Putt Dash* (`engine/minigolf`) | A day's round: the player's name, each hole's time and strokes, and the ghost the game races against. The page decodes it with the game's own checks; the game takes it back by pasting, not by opening the link |
+| `/g/` | ¿Hoyo en uno? · *Putt Dash* (`engine/minigolf`) | A day's round or a one-hole challenge: the player's name, ball, trail and flag, the day's twist, each hole's time and strokes, and the ghost the game races against. The page decodes it with the game's own checks; "Open in the game" hands it to the game |
 
 The letter is part of every link already shared and of the `pathPrefix` in each app's manifest, so it
 never changes. A new app takes a free letter, adds its page here and its entry to `assetlinks.json`.
