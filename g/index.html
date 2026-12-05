@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- The hashes must change with the inline script and style below (scripts/check_csp.py). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-F3Pw2ZPDuuO+K7AOLAirvzZMydIrnoYB6kpwKFAac9c='; style-src 'sha256-zP5Gn0DPRBf5gtER5Hu2en3rs/mTV3jVyVjUmNlapeU='; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-auPA+bOXNFtvPn/heXlZbw0O67ONWW5XAa1Kd2yCeAk='; style-src 'sha256-m6cj7Cv9HT00AEBn9ZieTEdhw0mv5mQJ1XxMYURoc8w='; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Hoyo en uno? · Una ronda</title>
 <meta name="description" content="Una ronda de ¿Hoyo en uno? compartida desde el juego.">
@@ -43,6 +43,7 @@
   .tip { display: block; min-block-size: 1.4em; margin-top: 6px; color: var(--ink); font-weight: 700; opacity: 0;
          transition: opacity .2s; }
   .tip:not(:empty) { opacity: 1; }
+  .hint { margin: 4px 0 6px; }
   @media (prefers-reduced-motion: reduce) { .tip { transition: none; } }
   .error { text-align: center; padding: 48px 8px; background: var(--card); border-radius: 16px; }
   footer { text-align: center; margin-top: 18px; font-size: .85rem; } footer a { color: var(--ink); }
@@ -61,22 +62,23 @@
        data-en="This link has no round in it (or it got cut off or changed).">Este enlace no trae una ronda.</p>
   </div>
   <div class="cta">
-    <div data-es="Copia el código, abre ¿Hoyo en uno? y pulsa «Pegar resultado»: juegas los mismos hoyos contra su fantasma."
-         data-en="Copy the code, open Putt Dash and tap “Paste a result”: you play the same holes against their ghost.">Copia el código y pégalo en el juego.</div>
+    <a class="btn" id="open" href="#" hidden data-es="Abrir en el juego" data-en="Open in the game">Abrir en el juego</a>
     <span class="copy" id="copy-box" hidden>
-      <button type="button" class="btn" id="copy" command="--copy" commandfor="code"
+      <button type="button" class="btn alt" id="copy" command="--copy" commandfor="code"
               data-es="Copiar el código" data-en="Copy the code">Copiar el código</button>
       <span class="tip" role="status"></span>
     </span>
     <code id="code" hidden></code>
+    <div class="hint" data-es="Si no se abre, copia el código, abre ¿Hoyo en uno? y pulsa «Pegar resultado»: juegas contra su fantasma."
+         data-en="If it does not open, copy the code, open Putt Dash and tap “Paste a result”: you play against their ghost.">Copia el código y pégalo en el juego.</div>
     <a class="btn alt" href="https://play.google.com/store/apps/details?id=com.jorgelillo.minigolf"
        data-es="Instalar desde Google Play" data-en="Get it on Google Play">Instalar desde Google Play</a>
   </div>
   <footer><a href="/privacy/minigolf/" data-es="Política de privacidad" data-en="Privacy policy">Política de privacidad</a></footer>
 </main>
 <script>
-// A round travels in the link after #: "PD1" + URL-safe base64 of [inflated size u16, FNV-1a u32,
-// zlib data], the format of the game's game/share_code.gd. Decoded here, in the browser: nothing is sent anywhere.
+// A round or a one-hole challenge travels in the link after #: "PD1" + URL-safe base64 of [inflated
+// size u16, FNV-1a u32, zlib data], the format of the game's game/share_code.gd (versions 1 and 2). Decoded here, in the browser: nothing is sent anywhere.
 const es = (navigator.language || "es").toLowerCase().startsWith("es");
 const lang = es ? "es" : "en";
 document.documentElement.lang = lang;
@@ -93,10 +95,13 @@ const COURSES = [
 ];
 const HOLES = COURSES.flatMap(c => c.holes.map((h, n) => ({ course: c, name: es ? h[0] : h[1], number: n + 1 })));
 const PREFIX = "PD1", MAX_CODE_CHARS = 12000, MAX_INFLATED = 32768, MAX_TICKS = 60 * 60 * 10, MAX_STROKES = 99;
+const KIND_DAY = 0, KIND_CHALLENGE = 1;
 const ROUND_HOLES = 3, NAME_CHARS = 12, TICKS_PER_SECOND = 60, GHOST_ESCAPE = -128, GHOST_MAX_SAMPLES = 1200;
 const T = es
-  ? { hole: "Hoyo", time: "Tiempo", strokes: "Golpes", total: "Total", copied: "Copiado", failed: "No se pudo copiar" }
-  : { hole: "Hole", time: "Time", strokes: "Strokes", total: "Total", copied: "Copied", failed: "Copy failed" };
+  ? { hole: "Hoyo", time: "Tiempo", strokes: "Golpes", total: "Total", copied: "Copiado", failed: "No se pudo copiar",
+      challenge: name => name + " te reta en este hoyo" }
+  : { hole: "Hole", time: "Time", strokes: "Strokes", total: "Total", copied: "Copied", failed: "Copy failed",
+      challenge: name => name + " challenges you on this hole" };
 
 const seconds = ticks => (ticks / TICKS_PER_SECOND).toFixed(1).replace(".", es ? "," : ".") + " s";
 
@@ -166,16 +171,21 @@ async function decode(code) {
   if (head.getUint32(2, true) !== fnv1a(packed)) return null;
   let b;
   try { b = await inflate(packed, MAX_INFLATED); } catch { return null; }
-  if (!b || b.length !== expected || b[0] !== 1) return null;
+  if (!b || b.length !== expected || (b[0] !== 1 && b[0] !== 2)) return null;
+  const extra = b[0] >= 2 ? 4 : 0;
   const v = new DataView(b.buffer);
   const day = v.getUint32(1, true);
   let at = 9;
   const nameSize = b[at++];
-  if (nameSize === 0 || nameSize > NAME_CHARS * 4 || at + nameSize + 3 > b.length) return null;
+  if (nameSize === 0 || nameSize > NAME_CHARS * 4 || at + nameSize + 3 + extra > b.length) return null;
   const name = cleanName(new TextDecoder().decode(b.slice(at, at + nameSize)));
   at += nameSize + 2;   // the avatar and ball colour, not drawn here
+  // Version 2: trail, flag, kind, twist (the game checks the cosmetics and twist against its own lists).
+  const kind = extra ? b[at + 2] : KIND_DAY;
+  at += extra;
+  if (kind > KIND_CHALLENGE) return null;
   const count = b[at++];
-  if (count < 1 || count > ROUND_HOLES) return null;
+  if (count < 1 || count > ROUND_HOLES || (kind === KIND_CHALLENGE && count !== 1)) return null;
   const holes = [];
   for (let i = 0; i < count; i++) {
     if (at + 4 > b.length) return null;
@@ -187,7 +197,7 @@ async function decode(code) {
     holes.push({ hole: HOLES[index], ticks, strokes });
   }
   if (at !== b.length) return null;
-  return { code, day, name, holes };
+  return { code, day, name, kind, holes };
 }
 
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -198,7 +208,7 @@ function render(run) {
     date.toLocaleDateString(lang, { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
   const content = document.getElementById("content");
   const who = el("div", "who");
-  who.appendChild(el("b", null, run.name));
+  who.appendChild(el("b", null, run.kind === KIND_CHALLENGE ? T.challenge(run.name) : run.name));
   who.appendChild(el("span", "total", seconds(run.holes.reduce((sum, h) => sum + h.ticks, 0))));
   content.appendChild(who);
   const table = el("table");
@@ -220,6 +230,9 @@ function render(run) {
   content.appendChild(table);
   document.getElementById("code").textContent = run.code;
   document.getElementById("copy-box").hidden = false;
+  const open = document.getElementById("open");
+  open.href = "puttdash://g/" + run.code;
+  open.hidden = false;
 }
 
 const timers = new WeakMap();
