@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- The hashes must change with the inline script and style below (scripts/check_csp.py). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-auPA+bOXNFtvPn/heXlZbw0O67ONWW5XAa1Kd2yCeAk='; style-src 'sha256-m6cj7Cv9HT00AEBn9ZieTEdhw0mv5mQJ1XxMYURoc8w='; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-qPEsHV7NmmzWPejPz37rVrhbKgRrQ06Tc7nvqPIZq04='; style-src 'sha256-YOPjKrBVc2HBekE4Y0LQ56TVnhTC7ShEwn04dPoaMHE='; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Hoyo en uno? · Una ronda</title>
 <meta name="description" content="Una ronda de ¿Hoyo en uno? compartida desde el juego.">
@@ -27,6 +27,20 @@
   .who { background: var(--card); border-radius: 16px; padding: 14px 16px; margin-bottom: 14px;
          display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
   .who b { font-size: 1.2rem; overflow-wrap: anywhere; }
+  .who { flex-wrap: wrap; }
+  .kit { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; padding: 0; list-style: none;
+         color: var(--muted); font-size: .9rem; }
+  .kit li { display: flex; align-items: center; gap: 6px; }
+  .mark { inline-size: 18px; block-size: 18px; flex: none; }
+  .ball { border-radius: 50%; border: 2px solid var(--ink); background: var(--base); }
+  .ball.band { background: linear-gradient(var(--base) 35%, var(--trim) 35% 65%, var(--base) 65%); }
+  .ball.dots { background: radial-gradient(circle, var(--trim) 22%, transparent 24%) 0 0 / 7px 7px, var(--base); }
+  .ball.halves { background: linear-gradient(90deg, var(--base) 50%, var(--trim) 50%); }
+  .trail { inline-size: 30px; block-size: 8px; border-radius: 4px; background: linear-gradient(90deg, transparent, var(--base)); }
+  .trail.t1 { background: linear-gradient(90deg, transparent, #ffd23f, #ffffff, #ffd23f); }
+  .trail.t2 { background: linear-gradient(90deg, transparent, #ff4f5e, #ffd23f, #22b8a7, #5bc0ff, #8b6fe8); }
+  .trail.t3 { background: linear-gradient(90deg, transparent, #ff4f5e, #fff3b0); }
+  .flag { clip-path: polygon(0 0, 100% 30%, 0 60%); background: linear-gradient(90deg, var(--band) 22%, var(--cloth) 22%); }
   .total { font-weight: 900; font-size: 1.5rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
   table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 14px; overflow: hidden; }
   td, th { padding: 10px 12px; text-align: start; font-size: .95rem; }
@@ -102,6 +116,19 @@ const T = es
       challenge: name => name + " te reta en este hoyo" }
   : { hole: "Hole", time: "Time", strokes: "Strokes", total: "Total", copied: "Copied", failed: "Copy failed",
       challenge: name => name + " challenges you on this hole" };
+
+// game/palette.gd and game/texts.gd. A ball id is colour + 16 × pattern (game/cosmetics.gd).
+const BALLS = ["#ffffff", "#ffd23f", "#ff9ec4", "#5bc0ff", "#9b7bff", "#ff8a3d"];
+const BALL_TRIMS = ["#ff4f5e", "#ffffff", "#ffffff", "#ffffff", "#ffffff", "#ffffff"];
+const FLAGS = [["#ff4f5e", "#ffffff"], ["#22b8a7", "#ffffff"], ["#ff6f59", "#ffffff"], ["#8b6fe8", "#ffffff"], ["#ffc83d", "#2b2540"]];
+const NAMES = es
+  ? { ball: "Bola", patterns: ["lisa", "con franja", "de lunares", "de dos colores"], trail: "Estela",
+      trails: ["clásica", "de destellos", "arcoíris", "cometa"], flag: "Bandera", flags: ["roja", "Pradera", "Costa", "Sierra", "de oro"],
+      twist: "Sorpresa", twists: ["", "Espejo", "Hielo", "Hoyo pequeño", "Noche"] }
+  : { ball: "Ball", patterns: ["plain", "band", "dots", "two-tone"], trail: "Trail",
+      trails: ["classic", "sparkle", "rainbow", "comet"], flag: "Flag", flags: ["red", "Meadow", "Coast", "Sierra", "gold"],
+      twist: "Twist", twists: ["", "Mirrored", "Icy", "Small cup", "Night"] };
+const PATTERN_CLASSES = ["", "band", "dots", "halves"];
 
 const seconds = ticks => (ticks / TICKS_PER_SECOND).toFixed(1).replace(".", es ? "," : ".") + " s";
 
@@ -179,9 +206,11 @@ async function decode(code) {
   const nameSize = b[at++];
   if (nameSize === 0 || nameSize > NAME_CHARS * 4 || at + nameSize + 3 + extra > b.length) return null;
   const name = cleanName(new TextDecoder().decode(b.slice(at, at + nameSize)));
-  at += nameSize + 2;   // the avatar and ball colour, not drawn here
-  // Version 2: trail, flag, kind, twist (the game checks the cosmetics and twist against its own lists).
-  const kind = extra ? b[at + 2] : KIND_DAY;
+  const ball = b[at + nameSize + 1];   // after the avatar, which is not drawn here
+  at += nameSize + 2;
+  // Version 2: trail, flag, kind, twist. The game checks the cosmetics and twist against its own
+  // lists; here an id this page does not know is simply not shown.
+  const [trail, flag, kind, twist] = extra ? [b[at], b[at + 1], b[at + 2], b[at + 3]] : [0, 0, KIND_DAY, 0];
   at += extra;
   if (kind > KIND_CHALLENGE) return null;
   const count = b[at++];
@@ -197,19 +226,23 @@ async function decode(code) {
     holes.push({ hole: HOLES[index], ticks, strokes });
   }
   if (at !== b.length) return null;
-  return { code, day, name, kind, holes };
+  return { code, day, name, kind, holes, ball, trail, flag, twist };
 }
 
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
 function render(run) {
   const date = new Date(run.day * 86400000);
+  const twist = NAMES.twists[run.twist];
   document.getElementById("meta").textContent =
-    date.toLocaleDateString(lang, { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
+    date.toLocaleDateString(lang, { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }) +
+    (twist ? " · " + NAMES.twist + ": " + twist : "");
   const content = document.getElementById("content");
   const who = el("div", "who");
   who.appendChild(el("b", null, run.kind === KIND_CHALLENGE ? T.challenge(run.name) : run.name));
   who.appendChild(el("span", "total", seconds(run.holes.reduce((sum, h) => sum + h.ticks, 0))));
+  const kit = renderKit(run);
+  if (kit) who.appendChild(kit);
   content.appendChild(who);
   const table = el("table");
   const head = el("tr");
@@ -233,6 +266,39 @@ function render(run) {
   const open = document.getElementById("open");
   open.href = "puttdash://g/" + run.code;
   open.hidden = false;
+}
+
+// The player's ball, trail and flag as small drawn marks with their names in words; whatever this
+// page does not know is left out, and nothing at all when none of it is known.
+function renderKit(run) {
+  const items = [];
+  const colour = run.ball & 15, pattern = run.ball >> 4;
+  if (colour < BALLS.length && pattern < PATTERN_CLASSES.length) {
+    const mark = el("span", ("mark ball " + PATTERN_CLASSES[pattern]).trim());
+    mark.style.setProperty("--base", BALLS[colour]);
+    mark.style.setProperty("--trim", BALL_TRIMS[colour]);
+    items.push([mark, NAMES.ball + " " + NAMES.patterns[pattern]]);
+  }
+  if (run.trail < NAMES.trails.length) {
+    const mark = el("span", "mark trail t" + run.trail);
+    mark.style.setProperty("--base", BALLS[colour] || BALLS[0]);
+    items.push([mark, NAMES.trail + " " + NAMES.trails[run.trail]]);
+  }
+  if (run.flag < FLAGS.length) {
+    const mark = el("span", "mark flag");
+    mark.style.setProperty("--cloth", FLAGS[run.flag][0]);
+    mark.style.setProperty("--band", FLAGS[run.flag][1]);
+    items.push([mark, NAMES.flag + " " + NAMES.flags[run.flag]]);
+  }
+  if (!items.length) return null;
+  const list = el("ul", "kit");
+  for (const [mark, words] of items) {
+    mark.setAttribute("aria-hidden", "true");
+    const li = el("li");
+    li.append(mark, el("span", null, words));
+    list.appendChild(li);
+  }
+  return list;
 }
 
 const timers = new WeakMap();
