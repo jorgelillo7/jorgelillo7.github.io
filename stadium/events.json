@@ -6,19 +6,6 @@
  ],
  "events": [
   {
-   "id": "atletico-vs-betis",
-   "title": "Atlético de Madrid vs Betis",
-   "kind": "match",
-   "level": "busy",
-   "days": [
-    "2026-12-06"
-   ],
-   "either": false,
-   "time": "21:00",
-   "competition": "LaLiga",
-   "url": "https://www.riyadhairmetropolitano.com/eventos/atletico-vs-betis"
-  },
-  {
    "id": "atletico-vs-valencia",
    "title": "Atlético de Madrid vs Valencia",
    "kind": "match",
