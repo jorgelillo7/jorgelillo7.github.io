@@ -215,6 +215,19 @@
    "url": "https://www.riyadhairmetropolitano.com/eventos/karol-g"
   },
   {
+   "id": "hombres-g",
+   "title": "Hombres G",
+   "kind": "concert",
+   "level": "max",
+   "days": [
+    "2027-07-03"
+   ],
+   "either": false,
+   "time": null,
+   "competition": null,
+   "url": "https://www.riyadhairmetropolitano.com/eventos/hombres-g"
+  },
+  {
    "id": "estopa-2",
    "title": "Estopa",
    "kind": "concert",
