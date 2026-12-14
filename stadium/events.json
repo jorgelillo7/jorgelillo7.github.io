@@ -6,19 +6,6 @@
  ],
  "events": [
   {
-   "id": "atletico-vs-valencia",
-   "title": "Atlético de Madrid vs Valencia",
-   "kind": "match",
-   "level": "busy",
-   "days": [
-    "2026-12-13"
-   ],
-   "either": false,
-   "time": "14:00",
-   "competition": "LaLiga",
-   "url": "https://www.riyadhairmetropolitano.com/eventos/atletico-vs-valencia"
-  },
-  {
    "id": "atletico-vs-racing",
    "title": "Atlético de Madrid vs Racing",
    "kind": "match",
