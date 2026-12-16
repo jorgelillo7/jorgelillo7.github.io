@@ -11,11 +11,10 @@
    "kind": "match",
    "level": "busy",
    "days": [
-    "2027-01-09",
-    "2027-01-10"
+    "2027-01-09"
    ],
-   "either": true,
-   "time": null,
+   "either": false,
+   "time": "14:00",
    "competition": "LaLiga",
    "url": "https://www.riyadhairmetropolitano.com/eventos/atletico-vs-racing"
   },
