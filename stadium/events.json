@@ -254,6 +254,19 @@
    "time": null,
    "competition": null,
    "url": "https://www.riyadhairmetropolitano.com/eventos/harry-styles"
+  },
+  {
+   "id": "atletico-de-madrid-vs-malaga",
+   "title": "Atlético de Madrid vs Málaga",
+   "kind": "match",
+   "level": "busy",
+   "days": [
+    "2027-08-19"
+   ],
+   "either": false,
+   "time": "21:00",
+   "competition": "LaLiga",
+   "url": "https://www.atleticodemadrid.com/calendario-completo-primer-equipo/"
   }
  ]
 }
