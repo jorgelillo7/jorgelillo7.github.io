@@ -267,6 +267,19 @@
    "time": "21:00",
    "competition": "LaLiga",
    "url": "https://www.atleticodemadrid.com/calendario-completo-primer-equipo/"
+  },
+  {
+   "id": "atletico-de-madrid-vs-villarreal-cf",
+   "title": "Atlético de Madrid vs Villarreal CF",
+   "kind": "match",
+   "level": "busy",
+   "days": [
+    "2027-08-23"
+   ],
+   "either": false,
+   "time": "17:00",
+   "competition": "LaLiga",
+   "url": "https://www.atleticodemadrid.com/calendario-completo-primer-equipo/"
   }
  ]
 }
