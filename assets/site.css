@@ -9,25 +9,51 @@
   src: url("/assets/fonts/instrument-sans-latin.woff2") format("woff2");
 }
 
-/* Dark when the system is dark and the button has not pinned light, or when
-   it has pinned dark (assets/theme.js writes the pin into the meta). */
 :root {
   color-scheme: light dark;
-  --page: light-dark(#f4f6f7, #101315);
-  --surface: light-dark(#ffffff, #181c1f);
-  --ink: light-dark(#15191c, #e8ecee);
-  --ink-2: light-dark(#3a4248, #c6cdd2);
-  --muted: light-dark(#59626a, #99a3ab);
-  --line: light-dark(#dfe4e7, #2a3035);
-  --line-strong: light-dark(#8a949b, #6f7a82);
-  --accent: light-dark(#0d6577, #63c6d8);
-  --accent-soft: light-dark(#e2f0f3, #15303a);
-  --on-accent: light-dark(#ffffff, #06222a);
+  --page: #f4f6f7;
+  --surface: #ffffff;
+  --ink: #15191c;
+  --ink-2: #3a4248;
+  --muted: #59626a;
+  --line: #dfe4e7;
+  --line-strong: #8a949b;
+  --accent: #0d6577;
+  --accent-soft: #e2f0f3;
+  --on-accent: #ffffff;
   --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --radius: 14px;
 }
-:root:has(meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
+/* Dark when the system is dark and the button has not pinned light, or when
+   it has pinned dark (assets/theme.js writes the pin into the meta). */
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(meta[name="color-scheme"][content="light"])) {
+    --page: #101315;
+    --surface: #181c1f;
+    --ink: #e8ecee;
+    --ink-2: #c6cdd2;
+    --muted: #99a3ab;
+    --line: #2a3035;
+    --line-strong: #6f7a82;
+    --accent: #63c6d8;
+    --accent-soft: #15303a;
+    --on-accent: #06222a;
+  }
+}
+:root:has(meta[name="color-scheme"][content="dark"]) {
+    --page: #101315;
+    --surface: #181c1f;
+    --ink: #e8ecee;
+    --ink-2: #c6cdd2;
+    --muted: #99a3ab;
+    --line: #2a3035;
+    --line-strong: #6f7a82;
+    --accent: #63c6d8;
+    --accent-soft: #15303a;
+    --on-accent: #06222a;
+  color-scheme: dark;
+}
 :root:has(meta[name="color-scheme"][content="light"]) { color-scheme: light; }
 
 * { box-sizing: border-box; }
@@ -114,7 +140,7 @@ h2 { font-weight: 700; font-stretch: 75%; font-size: clamp(1.75rem, 4vw, 2.25rem
 /* The launcher: a phone's home screen of the projects. Sizes in rem, so with
    larger text the icons grow and the grid drops columns. */
 .launcher { background: var(--surface); border: 1px solid var(--line); border-radius: 1.75rem; padding: 1.25rem 0.75rem 1rem; }
-.launcher ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 4.5rem), 1fr)); gap: 0.875rem 0.25rem; margin: 0; padding: 0; list-style: none; }
+.launcher ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(45%, 4.5rem), 1fr)); gap: 0.875rem 0.25rem; margin: 0; padding: 0; list-style: none; }
 .launcher a {
   position: relative; display: grid; justify-items: center; align-content: start; gap: 0.4375rem;
   padding: 0.25rem 0.125rem; border-radius: 1rem;
@@ -132,7 +158,7 @@ h2 { font-weight: 700; font-stretch: 75%; font-size: clamp(1.75rem, 4vw, 2.25rem
   background: var(--accent); color: var(--on-accent);
   font-size: 0.75rem; font-weight: 700; font-stretch: 100%; line-height: 1.5; white-space: nowrap;
 }
-.launcher .new { position: absolute; top: -0.375rem; left: calc(50% + 0.5rem); }
+.launcher .new { position: absolute; z-index: 1; top: -0.375rem; left: calc(50% + 0.5rem); }
 @media (min-width: 40em) {
   .launcher ul { grid-template-columns: repeat(8, minmax(0, 1fr)); }
 }
@@ -183,6 +209,9 @@ h2 { font-weight: 700; font-stretch: 75%; font-size: clamp(1.75rem, 4vw, 2.25rem
 .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.625rem; max-width: 34rem; }
 .shots figure { margin: 0; }
 .shots img { display: block; width: 100%; height: auto; border: 1px solid color-mix(in srgb, var(--f-edge) 60%, transparent); border-radius: 0.875rem; background: var(--f-screen); }
+@media (max-width: 19em) {
+  .shots { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+}
 .shots figcaption { margin-top: 0.5rem; color: var(--f-muted); font-size: 0.8125rem; font-stretch: 87.5%; line-height: 1.25; text-align: center; }
 @media (min-width: 62em) {
   .feature { grid-template-columns: minmax(0, 1fr) auto; padding: 2.5rem 2.5rem 2.25rem 3rem; }
