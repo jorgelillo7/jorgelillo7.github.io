@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <!-- The script hash must change with the inline script below (scripts/check_csp.py). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wm3c10y3fMdDPOD0UO2dspD61lr+NEfEPQLIwHM5NtQ='; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Oqu4ZujD2Mb+o3mvsx/2btXDbxP9V8b1dpmzvOD8Uao='; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="text-scale" content="scale">
 <title>Jorge Lillo · Backend Chapter Lead</title>
 <meta name="description" content="Jorge Lillo Cobacho: Backend Chapter Lead en Orange España. Modernización de legacy, migración a cloud (OCI, GCP) y apps Android.">
 <link rel="alternate" hreflang="es" href="https://jorgelillo7.github.io/">
@@ -29,14 +30,14 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/theme.js?v=1"></script>
-<link rel="stylesheet" href="/assets/site.css?v=4">
+<link rel="stylesheet" href="/assets/site.css?v=5">
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Saltar al contenido</a>
 <header class="top">
   <div class="wrap">
     <a class="logo" href="/">JL<span>_</span></a>
-    <nav class="sections">
+    <nav class="sections" aria-label="Secciones">
       <a href="#projects-title">Proyectos</a>
       <a href="#experiencia">Experiencia</a>
       <a href="#estudios">Estudios</a>
@@ -47,54 +48,105 @@
 </header>
 
 <main class="wrap" id="main">
-  <div class="hero" id="sobre-mi">
-    <h1>Jorge Lillo Cobacho</h1>
-    <p class="role">Backend Chapter Lead en Orange España</p>
-    <ul class="focus"><li>Modernización de legacy</li><li>Migración a cloud (OCI, GCP)</li><li>AI-augmented engineering</li></ul>
-    <p class="about">Lidero el chapter backend que moderniza el legacy de Orange España: aplicaciones y bases de datos Oracle camino de la nube (OCI, GCP).</p>
-    <p class="about">Mi forma de trabajar: entrar hasta la cocina del legacy (modelo de datos, permisos, queries) para poder moverlo con seguridad.</p>
-    <ul class="tags">
-      <li>Liderazgo de equipos</li><li>Arquitectura de software</li><li>Oracle Cloud (OCI)</li>
-      <li>Google Cloud</li><li>Oracle Database</li><li>Java</li><li>Kotlin</li><li>Python</li><li>C++</li><li>Claude Code</li>
-    </ul>
-    <div class="links">
-      <a class="btn" href="https://www.linkedin.com/in/jorgelillo">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-        LinkedIn
-      </a>
-      <a class="btn" href="https://github.com/jorgelillo7">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .3"/></svg>
-        GitHub
-      </a>
-      <a class="btn" href="https://play.google.com/store/apps/dev?id=8071970085407019752">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17a1 1 0 0 0 1.52.85l13.6-8.5a1 1 0 0 0 0-1.7L7.52 2.65A1 1 0 0 0 6 3.5z"/></svg>
-        Google Play
-      </a>
+  <div class="hero">
+    <div class="intro">
+      <h1>Jorge Lillo Cobacho</h1>
+      <p class="role">Backend Chapter Lead en Orange España</p>
+      <p class="lead">Por mi cuenta hago apps y juegos para Android, webs y bots de Telegram: cada icono abre el suyo.</p>
+      <div class="links">
+        <a class="btn" href="https://www.linkedin.com/in/jorgelillo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          LinkedIn
+        </a>
+        <a class="btn" href="https://github.com/jorgelillo7">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .3"/></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://play.google.com/store/apps/dev?id=8071970085407019752">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17a1 1 0 0 0 1.52.85l13.6-8.5a1 1 0 0 0 0-1.7L7.52 2.65A1 1 0 0 0 6 3.5z"/></svg>
+          Google Play
+        </a>
+      </div>
     </div>
+    <nav class="launcher" aria-label="Abrir un proyecto">
+      <ul>
+        <li><a href="https://penultima.jorgelillo.workers.dev"><img src="/assets/apps/penultima.png" alt="" width="60" height="60"><span class="name">La penúltima</span><span class="new">Nueva</span></a></li>
+        <li><a href="https://play.google.com/store/apps/details?id=com.jorgelillo.christmascountdown"><img src="/assets/apps/christmas-countdown.png" alt="" width="60" height="60"><span class="name">¿Ya es Navidad?</span><span class="sr-only"> en Google Play</span></a></li>
+        <li><a href="https://play.google.com/store/apps/details?id=com.jorgelillo.decisionwheel"><img src="/assets/apps/decision-wheel.png" alt="" width="60" height="60"><span class="name">¿Qué hacemos?</span><span class="sr-only"> en Google Play</span></a></li>
+        <li><a href="https://play.google.com/store/apps/details?id=com.jorgelillo.tournaments"><img src="/assets/apps/tournaments.png" alt="" width="60" height="60"><span class="name">¿Solo quedará uno?</span><span class="sr-only"> en Google Play</span></a></li>
+        <li><a href="https://play.google.com/store/apps/details?id=com.jorgelillo.stadiumevents"><img src="/assets/apps/stadium-events.png" alt="" width="60" height="60"><span class="name">¿Hay jaleo?</span><span class="sr-only"> en Google Play</span></a></li>
+        <li><a href="https://play.google.com/store/apps/details?id=com.jorgelillo.whoslying"><img src="/assets/apps/whos-lying.png" alt="" width="60" height="60"><span class="name">¿Quién miente?</span><span class="sr-only"> en Google Play</span></a></li>
+        <li><a href="https://play.google.com/store/apps/details?id=com.jorgelillo.leaguecards"><img src="/assets/apps/league-cards.png" alt="" width="60" height="60"><span class="name">¿Quién llora esta jornada?</span><span class="sr-only"> en Google Play</span></a></li>
+        <li><a href="https://play.google.com/store/apps/details?id=com.jorgelillo.slipper"><img src="/assets/apps/slipper.png" alt="" width="60" height="60"><span class="name">¿Te pilla la chancla?</span><span class="sr-only"> en Google Play</span></a></li>
+        <li><a href="https://play.google.com/store/apps/details?id=com.jorgelillo.summandos"><img src="/assets/apps/summandos.png" alt="" width="60" height="60"><span class="name">Sumandos</span><span class="sr-only"> en Google Play</span></a></li>
+        <li><a href="https://play.google.com/store/apps/details?id=com.jorgelillo.minigolf"><img src="/assets/apps/minigolf.png" alt="" width="60" height="60"><span class="name">¿Hoyo en uno?</span><span class="sr-only"> en Google Play</span></a></li>
+        <li><a href="https://play.google.com/store/apps/details?id=com.jorgelillo.lillomon"><img src="/assets/apps/lillomon.png" alt="" width="60" height="60"><span class="name">Lillomon</span><span class="sr-only"> en Google Play</span></a></li>
+        <li><a href="https://be-water-lzqhg7kcoa-no.a.run.app"><img src="/assets/apps/be-water.png" alt="" width="60" height="60"><span class="name">Be Water</span></a></li>
+        <li><a href="https://biwenger-summary-pjpqofuevq-no.a.run.app/"><img src="/assets/apps/biwenger-tools.png" alt="" width="60" height="60"><span class="name">Biwenger Tools</span></a></li>
+        <li><a href="https://chucknorris-bot-pjpqofuevq-no.a.run.app"><img src="/assets/apps/chucknorris-bot.png" alt="" width="60" height="60"><span class="name">Chuck Norris Bot</span></a></li>
+        <li><a href="https://interactive-fiction.jorgelillo.workers.dev"><img src="/assets/apps/interactive-fiction.png" alt="" width="60" height="60"><span class="name">Historias</span></a></li>
+      </ul>
+    </nav>
   </div>
 
+  <section class="feature">
+    <div class="feature-text">
+      <div class="feature-head">
+        <img src="/assets/apps/penultima.png" alt="" width="72" height="72">
+        <h2>La penúltima</h2>
+        <p class="kind"><span class="new">Nueva</span> App Android y web</p>
+      </div>
+      <p class="tagline">Las rondas del bar entre amigos: qué pide cada uno, quién paga y las cuentas.</p>
+      <p>Alguien dice «¡otra ronda!», cada uno elige lo suyo en su móvil y quien va a la barra lleva la comanda entera en una pantalla. Sin cuentas ni nada que instalar: se abre con un enlace en cualquier móvil, iPhone incluido. En Android también es una app, en Google Play.</p>
+      <div class="feature-actions">
+        <a class="go" href="https://penultima.jorgelillo.workers.dev">Abrir La penúltima</a>
+        <a class="play" href="https://play.google.com/store/apps/details?id=com.jorgelillo.penultima">Google Play<span class="sr-only">: La penúltima</span></a>
+        <a href="/privacy/penultima/">Política de privacidad</a>
+      </div>
+    </div>
+    <div class="shots">
+      <figure><img src="/assets/apps/penultima-pedir.webp" alt="Pantalla de pedir: nueve bebidas a un toque, de la caña al café, y «Esta la paso»." width="220" height="457"><figcaption>Cada uno pide lo suyo</figcaption></figure>
+      <figure><img src="/assets/apps/penultima-barra.webp" alt="La comanda de la ronda como un tique: 2 cañas, 1 doble, 1 vermú y 1 vino tinto, con quién pidió cada cosa." width="220" height="457"><figcaption>La comanda, para la barra</figcaption></figure>
+      <figure><img src="/assets/apps/penultima-cuentas.webp" alt="Las cuentas de la mesa: quién paga a quién para quedar en paz y cómo va cada uno." width="220" height="457"><figcaption>Quién paga a quién</figcaption></figure>
+    </div>
+  </section>
+
   <section id="apps" class="projects" aria-labelledby="projects-title">
-    <span id="juegos" class="anchor"></span><span id="webs" class="anchor"></span>
+    <span id="juegos" class="anchor"></span><span id="webs" class="anchor"></span><span id="iphone" class="anchor"></span>
     <div class="section-head">
       <h2 id="projects-title">Proyectos</h2>
     </div>
     <!-- Every project shows by default and without JavaScript; the filter is
-         shown by the script. #apps, #juegos and #webs in the address press their button. -->
+         shown by the script. #apps, #juegos, #webs and #iphone in the address press their button.
+         A card is in the filter of its data-kind and of whatever its kind line lists in data-on. -->
     <div class="filter" role="group" aria-label="Filtrar proyectos" hidden>
       <button type="button" data-filter="all" aria-pressed="true">Todo <span class="n"></span></button>
       <button type="button" data-filter="apps" aria-pressed="false">Apps <span class="n"></span></button>
       <button type="button" data-filter="games" aria-pressed="false">Juegos <span class="n"></span></button>
       <button type="button" data-filter="webs" aria-pressed="false">Webs y bots <span class="n"></span></button>
+      <button type="button" data-filter="iphone" aria-pressed="false">En iPhone <span class="n"></span></button>
     </div>
     <ul class="shelf">
+      <li class="card project-card" data-kind="apps">
+        <img src="/assets/apps/penultima.png" alt="Icono de La penúltima" width="64" height="64">
+        <h3>La penúltima: rondas de bar</h3>
+        <p class="kind" data-on="iphone">App Android y web <span class="new">Nueva</span></p>
+        <p class="desc">Las rondas del bar entre amigos: alguien pide ronda, cada uno elige lo suyo en su móvil y quien va a la barra lleva la comanda en una pantalla. Al final, quién paga a quién. Sin cuentas, anuncios ni rastreo, y en el navegador de cualquier móvil, iPhone incluido.</p>
+        <div class="actions">
+          <a href="https://penultima.jorgelillo.workers.dev">Abrir<span class="sr-only">: La penúltima</span></a>
+          <a href="https://play.google.com/store/apps/details?id=com.jorgelillo.penultima">Google Play<span class="sr-only">: La penúltima</span></a>
+          <a href="https://github.com/jorgelillo7/lillorepo/tree/master/packages/penultima">Código<span class="sr-only">: La penúltima</span></a>
+          <a href="/privacy/penultima/">Política de privacidad<span class="sr-only">: La penúltima</span></a>
+        </div>
+      </li>
       <li class="card project-card" data-kind="apps">
         <img src="/assets/apps/christmas-countdown.png" alt="Icono de ¿Ya es Navidad?" width="64" height="64">
         <h3>¿Ya es Navidad? Cuenta atrás</h3>
         <p class="kind">App Android</p>
         <p class="desc">Días, horas y noches hasta Navidad, con calendario de adviento, widget y villancicos. Sin anuncios ni rastreo.</p>
         <div class="actions">
-          <a href="https://play.google.com/store/apps/details?id=com.jorgelillo.christmascountdown">Google Play</a>
-          <a href="/privacy/christmas-countdown/">Política de privacidad</a>
+          <a href="https://play.google.com/store/apps/details?id=com.jorgelillo.christmascountdown">Google Play<span class="sr-only">: ¿Ya es Navidad? Cuenta atrás</span></a>
+          <a href="/privacy/christmas-countdown/">Política de privacidad<span class="sr-only">: ¿Ya es Navidad? Cuenta atrás</span></a>
         </div>
       </li>
       <li class="card project-card" data-kind="apps">
@@ -103,8 +155,8 @@
         <p class="kind">App Android</p>
         <p class="desc">Gira y decide dónde comer o qué hacer. No repite lo de ayer, con vetos en grupo e historial. Sin anuncios ni rastreo.</p>
         <div class="actions">
-          <a href="https://play.google.com/store/apps/details?id=com.jorgelillo.decisionwheel">Google Play</a>
-          <a href="/privacy/decision-wheel/">Política de privacidad</a>
+          <a href="https://play.google.com/store/apps/details?id=com.jorgelillo.decisionwheel">Google Play<span class="sr-only">: ¿Qué hacemos? Ruleta</span></a>
+          <a href="/privacy/decision-wheel/">Política de privacidad<span class="sr-only">: ¿Qué hacemos? Ruleta</span></a>
         </div>
       </li>
       <li class="card project-card" data-kind="apps">
@@ -113,8 +165,8 @@
         <p class="kind">App Android</p>
         <p class="desc">Torneos entre amigos de cartas, ping-pong o lo que sea: eliminatoria o suizo, cuadro a dos lados, historial y salón de la fama. Se pasa a otro móvil con un QR, sin cuentas ni servidores.</p>
         <div class="actions">
-          <a href="https://play.google.com/store/apps/details?id=com.jorgelillo.tournaments">Google Play</a>
-          <a href="/privacy/tournaments/">Política de privacidad</a>
+          <a href="https://play.google.com/store/apps/details?id=com.jorgelillo.tournaments">Google Play<span class="sr-only">: ¿Solo quedará uno? Torneos</span></a>
+          <a href="/privacy/tournaments/">Política de privacidad<span class="sr-only">: ¿Solo quedará uno? Torneos</span></a>
         </div>
       </li>
       <li class="card project-card" data-kind="apps">
@@ -123,8 +175,8 @@
         <p class="kind">App Android</p>
         <p class="desc">Para los vecinos del Riyadh Air Metropolitano: ¿mañana hay partido, concierto o final? Respuesta en grande, aviso la víspera y widget, sin configurar nada. Datos de la agenda oficial del estadio y del calendario del Atlético. Sin anuncios ni ubicación.</p>
         <div class="actions">
-          <a href="https://play.google.com/store/apps/details?id=com.jorgelillo.stadiumevents">Google Play</a>
-          <a href="/privacy/stadium-events/">Política de privacidad</a>
+          <a href="https://play.google.com/store/apps/details?id=com.jorgelillo.stadiumevents">Google Play<span class="sr-only">: ¿Hay jaleo? Metropolitano</span></a>
+          <a href="/privacy/stadium-events/">Política de privacidad<span class="sr-only">: ¿Hay jaleo? Metropolitano</span></a>
         </div>
       </li>
       <li class="card project-card" data-kind="games">
@@ -133,8 +185,8 @@
         <p class="kind">Juego Android</p>
         <p class="desc">El juego del impostor para jugar en grupo con un solo móvil: tres modos, modo dibujo y 21 paquetes gratis. Sin anuncios ni rastreo.</p>
         <div class="actions">
-          <a href="https://play.google.com/store/apps/details?id=com.jorgelillo.whoslying">Google Play</a>
-          <a href="/privacy/whos-lying/">Política de privacidad</a>
+          <a href="https://play.google.com/store/apps/details?id=com.jorgelillo.whoslying">Google Play<span class="sr-only">: ¿Quién miente? Impostor</span></a>
+          <a href="/privacy/whos-lying/">Política de privacidad<span class="sr-only">: ¿Quién miente? Impostor</span></a>
         </div>
       </li>
       <li class="card project-card" data-kind="games">
@@ -143,8 +195,8 @@
         <p class="kind">Juego Android</p>
         <p class="desc">El Gran Llorón: penaltis con cartas y los mánagers de tu liga fantasy. Torneo con cuartos, semifinal y final, un sobre antes de cada partido y reintento si pierdes, o 2 jugadores en el mismo móvil con tanda de verdad.</p>
         <div class="actions">
-          <a href="https://play.google.com/store/apps/details?id=com.jorgelillo.leaguecards">Google Play</a>
-          <a href="/privacy/league-cards/">Política de privacidad</a>
+          <a href="https://play.google.com/store/apps/details?id=com.jorgelillo.leaguecards">Google Play<span class="sr-only">: ¿Quién llora esta jornada?</span></a>
+          <a href="/privacy/league-cards/">Política de privacidad<span class="sr-only">: ¿Quién llora esta jornada?</span></a>
         </div>
       </li>
       <li class="card project-card" data-kind="games">
@@ -153,8 +205,8 @@
         <p class="kind">Juego Android</p>
         <p class="desc">Huye de la abuela, salta sus chanclas y róbale las croquetas. Combos, bocatas y patines, reto del día, chanclas para desbloquear y retos por enlace con la misma partida. Pixel art, un dedo y sin anuncios.</p>
         <div class="actions">
-          <a href="https://play.google.com/store/apps/details?id=com.jorgelillo.slipper">Google Play</a>
-          <a href="/privacy/slipper/">Política de privacidad</a>
+          <a href="https://play.google.com/store/apps/details?id=com.jorgelillo.slipper">Google Play<span class="sr-only">: ¿Te pilla la chancla?</span></a>
+          <a href="/privacy/slipper/">Política de privacidad<span class="sr-only">: ¿Te pilla la chancla?</span></a>
         </div>
       </li>
       <li class="card project-card" data-kind="games">
@@ -163,8 +215,8 @@
         <p class="kind">Juego Android</p>
         <p class="desc">Elige la puerta que más suma y haz crecer tu pelotón de ballesteros contra la horda de esqueletos. Cuatro rangos, del Recluta (sumas y restas) a la Leyenda (cuentas de dos pasos), 100 niveles con estrellas y jefes enormes cada cinco. Sin anuncios.</p>
         <div class="actions">
-          <a href="https://play.google.com/store/apps/details?id=com.jorgelillo.summandos">Google Play</a>
-          <a href="/privacy/summandos/">Política de privacidad</a>
+          <a href="https://play.google.com/store/apps/details?id=com.jorgelillo.summandos">Google Play<span class="sr-only">: Sumandos</span></a>
+          <a href="/privacy/summandos/">Política de privacidad<span class="sr-only">: Sumandos</span></a>
         </div>
       </li>
       <li class="card project-card" data-kind="games">
@@ -173,8 +225,8 @@
         <p class="kind">Juego Android</p>
         <p class="desc">Minigolf contrarreloj en islas flotantes: cada día una ronda de tres hoyos, la misma para todos. Mándala al grupo y tus amigos compiten contra tu fantasma. Tres recorridos, medallas y partida por turnos. Sin cuentas ni anuncios.</p>
         <div class="actions">
-          <a href="https://play.google.com/store/apps/details?id=com.jorgelillo.minigolf">Google Play</a>
-          <a href="/privacy/minigolf/">Política de privacidad</a>
+          <a href="https://play.google.com/store/apps/details?id=com.jorgelillo.minigolf">Google Play<span class="sr-only">: ¿Hoyo en uno?</span></a>
+          <a href="/privacy/minigolf/">Política de privacidad<span class="sr-only">: ¿Hoyo en uno?</span></a>
         </div>
       </li>
       <li class="card project-card" data-kind="games">
@@ -183,44 +235,44 @@
         <p class="kind">Juego Android · Beta abierta</p>
         <p class="desc">Juego de rol de criaturas en el Corredor del Henares: eliges un lillomon en Coslada, atrapas más y combates por turnos hasta el primer sello, en San Fernando. Pixel art, diez elementos y una beta que irá creciendo. Sin cuentas ni anuncios.</p>
         <div class="actions">
-          <a href="https://play.google.com/store/apps/details?id=com.jorgelillo.lillomon">Probar la beta en Google Play</a>
-          <a href="/privacy/lillomon/">Política de privacidad</a>
+          <a href="https://play.google.com/store/apps/details?id=com.jorgelillo.lillomon">Probar la beta en Google Play<span class="sr-only">: Lillomon</span></a>
+          <a href="/privacy/lillomon/">Política de privacidad<span class="sr-only">: Lillomon</span></a>
         </div>
       </li>
       <li class="card project-card" data-kind="webs">
         <img src="/assets/apps/be-water.png" alt="Icono de Be Water" width="64" height="64" loading="lazy">
         <h3>Be Water</h3>
-        <p class="kind">Web</p>
+        <p class="kind" data-on="iphone">Web</p>
         <p class="desc">Catálogo abierto de las aguas embotelladas de España: composición, origen, aguas parecidas y fotos de etiquetas que una IA lee y rellena.</p>
         <div class="actions">
-          <a href="https://be-water-lzqhg7kcoa-no.a.run.app">Abrir</a>
-          <a href="https://github.com/jorgelillo7/lillorepo/tree/master/packages/be_water">Código</a>
+          <a href="https://be-water-lzqhg7kcoa-no.a.run.app">Abrir<span class="sr-only">: Be Water</span></a>
+          <a href="https://github.com/jorgelillo7/lillorepo/tree/master/packages/be_water">Código<span class="sr-only">: Be Water</span></a>
         </div>
       </li>
       <li class="card project-card" data-kind="webs">
         <img src="/assets/apps/biwenger-tools.png" alt="Icono de Biwenger Tools" width="64" height="64" loading="lazy">
         <h3>Biwenger Tools</h3>
-        <p class="kind">Web y bot de Telegram</p>
+        <p class="kind" data-on="iphone">Web y bot de Telegram</p>
         <p class="desc">Todo lo de nuestra liga de Biwenger: comunicados, palmarés, mercado, participación y salseo, con un bot de Telegram que analiza el equipo y puja solo.</p>
         <div class="actions">
-          <a href="https://biwenger-summary-pjpqofuevq-no.a.run.app/">Abrir</a>
-          <a href="https://github.com/jorgelillo7/lillorepo/tree/master/packages/biwenger_tools">Código</a>
+          <a href="https://biwenger-summary-pjpqofuevq-no.a.run.app/">Abrir<span class="sr-only">: Biwenger Tools</span></a>
+          <a href="https://github.com/jorgelillo7/lillorepo/tree/master/packages/biwenger_tools">Código<span class="sr-only">: Biwenger Tools</span></a>
         </div>
       </li>
       <li class="card project-card" data-kind="webs">
         <img src="/assets/apps/chucknorris-bot.png" alt="Icono de Chuck Norris Bot" width="64" height="64" loading="lazy">
         <h3>Chuck Norris Bot</h3>
-        <p class="kind">Bot de Telegram</p>
+        <p class="kind" data-on="iphone">Bot de Telegram</p>
         <p class="desc">Bot de Telegram con datos de Chuck Norris. Nació en 2015 con Node y Heroku; resucitado en 2026 en Cloud Run.</p>
         <div class="actions">
-          <a href="https://chucknorris-bot-pjpqofuevq-no.a.run.app">Abrir</a>
-          <a href="https://github.com/jorgelillo7/lillorepo/tree/master/packages/chucknorris_bot">Código</a>
+          <a href="https://chucknorris-bot-pjpqofuevq-no.a.run.app">Abrir<span class="sr-only">: Chuck Norris Bot</span></a>
+          <a href="https://github.com/jorgelillo7/lillorepo/tree/master/packages/chucknorris_bot">Código<span class="sr-only">: Chuck Norris Bot</span></a>
         </div>
       </li>
       <li class="card project-card" data-kind="webs">
         <img src="/assets/apps/interactive-fiction.png" alt="Icono de Historias" width="64" height="64" loading="lazy">
         <h3>Historias</h3>
-        <p class="kind">Web</p>
+        <p class="kind" data-on="iphone">Web</p>
         <p class="desc">Lector web de historias de ficción interactiva: tú decides qué pasa, la partida se guarda sola y el código del final pasa de un capítulo al siguiente. En Cloudflare Workers.</p>
         <ul class="stories">
           <li>
@@ -230,8 +282,8 @@
           </li>
         </ul>
         <div class="actions">
-          <a href="https://interactive-fiction.jorgelillo.workers.dev">Abrir</a>
-          <a href="https://github.com/jorgelillo7/lillorepo/tree/master/packages/interactive_fiction">Código</a>
+          <a href="https://interactive-fiction.jorgelillo.workers.dev">Abrir<span class="sr-only">: Historias</span></a>
+          <a href="https://github.com/jorgelillo7/lillorepo/tree/master/packages/interactive_fiction">Código<span class="sr-only">: Historias</span></a>
         </div>
       </li>
     </ul>
@@ -251,6 +303,15 @@
 
   <section id="experiencia">
     <h2>Experiencia</h2>
+    <div class="profile" id="sobre-mi">
+      <ul class="focus"><li>Modernización de legacy</li><li>Migración a cloud (OCI, GCP)</li><li>AI-augmented engineering</li></ul>
+      <p class="about">Lidero el chapter backend que moderniza el legacy de Orange España: aplicaciones y bases de datos Oracle camino de la nube (OCI, GCP).</p>
+      <p class="about">Mi forma de trabajar: entrar hasta la cocina del legacy (modelo de datos, permisos, queries) para poder moverlo con seguridad.</p>
+      <ul class="tags">
+        <li>Liderazgo de equipos</li><li>Arquitectura de software</li><li>Oracle Cloud (OCI)</li>
+        <li>Google Cloud</li><li>Oracle Database</li><li>Java</li><li>Kotlin</li><li>Python</li><li>C++</li><li>Claude Code</li>
+      </ul>
+    </div>
     <ol class="timeline">
       <li>
         <div class="company">Orange España</div>
@@ -345,20 +406,21 @@
 </footer>
 <script>
 // One filter over the project shelf: counts from the cards, the address's
-// #apps, #juegos or #webs presses its button.
+// #apps, #juegos, #webs or #iphone presses its button.
 (() => {
   const group = document.querySelector(".filter");
   const buttons = [...group.querySelectorAll("button")];
   const cards = [...document.querySelectorAll(".shelf > li")];
-  const count = kind => cards.filter(c => kind === "all" || c.dataset.kind === kind).length;
-  buttons.forEach(b => { b.querySelector(".n").textContent = count(b.dataset.filter); });
+  const has = (card, kind) => kind === "all" || card.dataset.kind === kind
+    || (card.querySelector(".kind").dataset.on || "").split(" ").includes(kind);
+  buttons.forEach(b => { b.querySelector(".n").textContent = cards.filter(c => has(c, b.dataset.filter)).length; });
   const show = kind => {
     buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.filter === kind)));
-    cards.forEach(c => { c.hidden = kind !== "all" && c.dataset.kind !== kind; });
+    cards.forEach(c => { c.hidden = !has(c, kind); });
   };
   buttons.forEach(b => b.addEventListener("click", () => show(b.dataset.filter)));
   const fromHash = () => {
-    const kind = { "#apps": "apps", "#juegos": "games", "#webs": "webs" }[location.hash];
+    const kind = { "#apps": "apps", "#juegos": "games", "#webs": "webs", "#iphone": "iphone" }[location.hash];
     if (kind) { show(kind); document.getElementById("apps").scrollIntoView(); }
   };
   window.addEventListener("hashchange", fromHash);
