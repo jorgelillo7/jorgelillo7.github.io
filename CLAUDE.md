@@ -31,7 +31,14 @@ A change that looks cosmetic here can break an installed app.
 - **The home exists twice.** `index.html` (Spanish) and `en/index.html` change
   together, card for card. The filter's counts come from the cards, so a
   new project is one `<li>` in the shelf of each home, with its `data-kind`
-  (`apps`, `games` or `webs`).
+  (`apps`, `games` or `webs`), and one `<li>` in the launcher of each.
+- **The share card script reads the Spanish home by pattern.** Keep these
+  shapes: a bare `<h1>`, `<p class="role">`, `<ul class="focus">` with plain
+  `<li>`s, `<ul class="shelf">` closing right before `<div class="code"`, and
+  each card opening as `<li class="card project-card" data-kind="…">` followed
+  by its icon. Every `<img>` inside the shelf is drawn as a project icon, so
+  screenshots stay outside it, and an extra attribute on a card's `<li>`
+  drops it from the Play developer art.
 - **A new project also redraws the share card.** `og-card.png` shows every
   project's icon, read from the home's shelf: after adding a card, run
   `python3 scripts/site_share_images.py ~/Projects/jorgelillo7.github.io` from
