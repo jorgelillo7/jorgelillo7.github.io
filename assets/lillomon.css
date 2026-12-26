@@ -1,0 +1,101 @@
+/* The Lillomon pages (/lillomon/, /en/lillomon/), on top of site.css.
+   The map's band keeps the game's own colours in light and dark. */
+@font-face {
+  font-family: "Jersey 15";
+  font-display: swap;
+  src: url("/assets/fonts/jersey-15-latin.woff2") format("woff2");
+}
+.lillomon {
+  --g-ink: #28304e; --g-paper: #f8f6ea; --g-red: #c93f25; --g-woods: #1d4038; --g-pale: #d5e5d3; --g-gold: #ffc93c; --g-board: #6b4726;
+  --pixel: "Jersey 15", var(--sans);
+}
+.lillomon h1, .lillomon h2, .lillomon h3 { font-family: var(--pixel); font-weight: 400; font-stretch: 100%; letter-spacing: 0.01em; }
+.lillomon h2 { font-size: clamp(2.25rem, 1.8rem + 2vw, 3rem); line-height: 1; margin: 0 0 0.75rem; text-wrap: balance; }
+.lillomon section { padding-block: 3rem; }
+.lillomon .intro-text { max-width: 40rem; margin: 0; color: var(--ink-2); font-size: 1.0625rem; text-wrap: pretty; }
+/* Drawn on a small grid: scaled without smoothing. */
+.pixel { image-rendering: pixelated; }
+
+/* The game's name and the first choice it asks for */
+.start { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.25rem 4rem; padding-block: 2rem 3rem; }
+.start h1 {
+  margin: 0; font-size: min(clamp(4.25rem, 2.6rem + 8.4vw, 8.5rem), 27vw); line-height: 0.8;
+  color: #e2553a; text-shadow: 0.035em 0.035em 0 var(--g-ink);
+}
+.start .place { margin: 0.875rem 0 0; font-size: 1.1875rem; font-weight: 600; line-height: 1.35; }
+.start p { max-width: 36rem; text-wrap: pretty; }
+.start .lead { margin: 0.75rem 0 0; font-size: 1.0625rem; color: var(--ink-2); }
+.start .get {
+  display: inline-flex; align-items: center; min-height: 3rem; margin-top: 1.5rem; padding: 0.625rem 1.375rem;
+  border: 1px solid transparent; border-radius: 6px; background: #1f6f66; color: #fff; font-size: 1.0625rem; font-weight: 700;
+  box-shadow: 0 4px 0 #134a44;
+}
+.start .get:hover { background: #185a53; text-decoration: none; }
+.start .get:active { translate: 0 3px; box-shadow: 0 1px 0 #134a44; }
+.start .note { margin: 1rem 0 0; color: var(--muted); font-size: 0.9375rem; }
+.start h2 { font-size: 2rem; }
+
+/* Creatures, as the bestiary frames them: a paper tile edged in the element's colour */
+.beasts { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.beasts li { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 0 1rem; align-items: center; }
+.beasts img { grid-row: 1 / span 2; width: 6rem; height: 6rem; padding: 0.375rem; border: 3px solid var(--el); background: var(--g-paper); }
+.beasts h3 { align-self: end; margin: 0; font-size: 1.625rem; line-height: 1; }
+.beasts h3 span { margin-inline-start: 0.375rem; font: 600 0.875rem/1 var(--sans); letter-spacing: 0; color: var(--muted); }
+.beasts p { align-self: start; margin: 0.25rem 0 0; color: var(--ink-2); font-size: 0.9375rem; line-height: 1.45; }
+@media (max-width: 19em) {
+  .beasts li { grid-template-columns: minmax(0, 1fr); }
+  .beasts img { grid-row: auto; margin-bottom: 0.5rem; }
+}
+.agua { --el: #3f8fd8; } .roca { --el: #9a8f7c; } .rayo { --el: #e0b020; } .planta { --el: #4fa35a; } .fuego { --el: #e2553a; }
+.metal { --el: #7f8ca3; } .oscuridad { --el: #6a5a9a; } .tierra { --el: #8f6a48; } .viento { --el: #7fb8c9; }
+.more { margin-top: 2rem; gap: 1.5rem 2.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18.5rem), 1fr)); }
+
+/* The map: a band of the game's woods, edge to edge */
+.lillomon .way { border: 0; background: var(--g-woods); color: var(--g-paper); }
+.way .intro-text { color: var(--g-pale); }
+.way :focus-visible { outline-color: var(--g-gold); }
+.way img { display: block; width: 100%; height: auto; border: 3px solid var(--g-ink); }
+.whole { margin: 1.75rem 0 0; }
+.whole figcaption { margin-top: 0.75rem; color: var(--g-pale); font-size: 0.9375rem; }
+.stops { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+.stops a {
+  display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.25rem 0.75rem 0.25rem 0.375rem;
+  background: var(--g-paper); color: var(--g-ink); font-weight: 600; font-size: 0.9375rem; line-height: 1.2; text-decoration: none;
+}
+.stops a:hover { background: #fff; text-decoration: underline; }
+.num { display: inline-grid; place-items: center; flex: none; min-width: 1.75rem; height: 1.75rem; background: var(--g-red); color: #fff; font: 400 1.375rem/1 var(--pixel); }
+.num.home-mark { background: #1f6f66; }
+.num svg { width: 1.125rem; height: 1.125rem; fill: currentColor; }
+.stretches { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem 2.5rem; margin: 3rem 0 0; padding: 0; list-style: none; }
+.stretches li { scroll-margin-top: 4.5rem; }
+.stretches h3 { display: flex; align-items: center; gap: 0.625rem; margin: 0 0 0.75rem; font-size: 2rem; line-height: 1; }
+.stretches p { margin: 0.75rem 0 0; color: var(--g-pale); max-width: 36rem; text-wrap: pretty; }
+/* One of the game's road signs */
+.stretches blockquote {
+  width: fit-content; max-width: 36rem; margin: 0.875rem 0 0; padding: 0.625rem 0.875rem;
+  border: 3px solid var(--g-ink); background: var(--g-board); color: var(--g-paper);
+  font: 400 1.25rem/1.2 var(--pixel); letter-spacing: 0.01em; text-wrap: pretty;
+}
+.end-note { margin: 3rem 0 0; color: var(--g-pale); max-width: 40rem; }
+
+/* Screens of the game */
+.screens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1rem; margin-top: 2rem; }
+.screens figure { margin: 0; }
+.screens img { display: block; width: 100%; height: auto; border: 1px solid var(--line-strong); border-radius: 7.5% / 3.4%; }
+.screens figcaption { margin-top: 0.5rem; color: var(--muted); font-size: 0.875rem; line-height: 1.35; }
+
+@media (min-width: 48em) {
+  .stretches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .screens { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 62em) {
+  .start { grid-template-columns: minmax(0, 1fr) 24rem; align-items: center; padding-block: 3.5rem 4rem; }
+  .lillomon section { padding-block: 4.5rem; }
+}
+.lillomon .start section { padding: 0; border: 0; }
+@media (max-width: 22.4em) {
+  .stretches li { scroll-margin-top: 0.5rem; }
+}
+@media (forced-colors: active) {
+  .stops a, .num, .start .get { border: 1px solid CanvasText; }
+}
