@@ -52,7 +52,8 @@ order: apps and games from newest to oldest, then websites and bots. In a card, 
 project opens, every link ends with the project's name in a `sr-only` span (so no two links on the page are
 named alike), and a project that opens in any phone's browser says `data-on="iphone"` on its kind line: that
 puts it in the iPhone filter (`/#iphone`). The `feature` block and the "Nueva" / "New" badges (launcher, block
-and card) belong to the newest project: move them when a newer one arrives.
+and card) belong to the newest project: move them when a newer one arrives. A
+second `feature` block, without the badge, holds the project with a page of its own (Lillomon), in its own colours.
 
 When neither official page gives a time or competition (a national-team match, say), add it to
 `scripts/stadium_overrides.json` by event id; an official value always wins, and an id that has gone

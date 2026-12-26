@@ -220,7 +220,18 @@ h2 { font-weight: 700; font-stretch: 75%; font-size: clamp(1.75rem, 4vw, 2.25rem
   .shots figure:nth-child(2) { margin-top: 1.5rem; }
   .shots figure:nth-child(3) { margin-top: 3rem; }
 }
-.home .feature + section { border-top: 0; }
+/* A second project in a block of its own, in the colours of its game. */
+.feature-lillomon {
+  --f-surface: #14332b; --f-screen: #0c221c; --f-ink: #f8f6ea; --f-muted: #b9d0c4; --f-accent: #ffd65c; --f-edge: #6f9c8b;
+  background:
+    radial-gradient(60% 80% at 100% 0%, rgb(255 214 92 / 0.14), transparent 70%),
+    radial-gradient(50% 70% at 0% 100%, rgb(217 72 43 / 0.16), transparent 70%),
+    var(--f-surface);
+}
+.feature-lillomon .feature-actions .go:hover { background: #ffe28c; }
+.home .feature + .feature { margin-top: 1.5rem; padding-top: 1.75rem; border-top: 1px solid color-mix(in srgb, var(--f-edge) 45%, transparent); }
+@media (min-width: 62em) { .home .feature + .feature { padding-top: 2.5rem; } }
+.home .feature + section:not(.feature) { border-top: 0; }
 
 /* Projects: one shelf, one filter. */
 .filter { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.75rem; }
