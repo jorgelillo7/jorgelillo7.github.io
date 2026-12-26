@@ -47,7 +47,8 @@ Keep `/privacy/<app>/` URLs stable: published Google Play listings and the apps 
 When adding an app: add its card (one `<li>` in the shelf, with its `data-kind`) and its icon in the launcher
 (one `<li>` in `nav.launcher`, linking where the project opens) to both `index.html` and `en/index.html`, and
 redraw the share card (see `CLAUDE.md`); its icon goes to `assets/apps/`, its policy under `privacy/<app>/`
-(with its `canonical` link), and that policy's URL to `sitemap.xml`. In a card, the first link is where the
+(with its `canonical` link), and that policy's URL to `sitemap.xml`. Launcher and shelf keep one
+order: apps and games from newest to oldest, then websites and bots. In a card, the first link is where the
 project opens, every link ends with the project's name in a `sr-only` span (so no two links on the page are
 named alike), and a project that opens in any phone's browser says `data-on="iphone"` on its kind line: that
 puts it in the iPhone filter (`/#iphone`). The `feature` block and the "Nueva" / "New" badges (launcher, block
