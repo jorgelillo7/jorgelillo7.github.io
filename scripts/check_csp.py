@@ -2,7 +2,8 @@
 """Check that each page's CSP meta allows exactly the hash of its inline script and style.
 
 A page is checked for a tag only when its CSP allows that tag by hash
-(`script-src 'sha256-…'`, `style-src 'sha256-…'`); it must then have exactly one such inline tag.
+(`script-src 'sha256-…'`, `style-src 'sha256-…'`, with or without other sources before the hash,
+as in `script-src 'self' 'sha256-…'`); it must then have exactly one such inline tag.
 
   python3 scripts/check_csp.py          # exit 1 on a stale hash
   python3 scripts/check_csp.py --fix    # rewrite the stale hashes
@@ -19,7 +20,7 @@ TAGS = ("script", "style")
 
 
 def csp_hash(tag):
-    return re.compile(tag + r"-src 'sha256-([A-Za-z0-9+/=]+)'")
+    return re.compile(tag + r"-src [^;\"]*?'sha256-([A-Za-z0-9+/=]+)'")
 
 
 def inline(tag):

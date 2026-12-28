@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- The hashes must change with the inline script and style below (scripts/check_csp.py). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-qPEsHV7NmmzWPejPz37rVrhbKgRrQ06Tc7nvqPIZq04='; style-src 'sha256-YOPjKrBVc2HBekE4Y0LQ56TVnhTC7ShEwn04dPoaMHE='; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-zxZENSg7QkH74NCmxRHAdiMllQcwPN+GhAzKdOk/cWM='; style-src 'sha256-lsbXt8k0/WcTShn/UPjp6N+C11Jxq2CFLd5lsy6TwdE='; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Hoyo en uno? · Una ronda</title>
 <meta name="description" content="Una ronda de ¿Hoyo en uno? compartida desde el juego.">
@@ -62,6 +62,7 @@
   .error { text-align: center; padding: 48px 8px; background: var(--card); border-radius: 16px; }
   footer { text-align: center; margin-top: 18px; font-size: .85rem; } footer a { color: var(--ink); }
   [hidden] { display: none !important; }
+  .ios .android-only, :root:not(.ios) .ios-only { display: none !important; }
 </style>
 </head>
 <body>
@@ -76,16 +77,17 @@
        data-en="This link has no round in it (or it got cut off or changed).">Este enlace no trae una ronda.</p>
   </div>
   <div class="cta">
-    <a class="btn" id="open" href="#" hidden data-es="Abrir en el juego" data-en="Open in the game">Abrir en el juego</a>
-    <span class="copy" id="copy-box" hidden>
+    <a class="btn android-only" id="open" href="#" hidden data-es="Abrir en el juego" data-en="Open in the game">Abrir en el juego</a>
+    <span class="copy android-only" id="copy-box" hidden>
       <button type="button" class="btn alt" id="copy" command="--copy" commandfor="code"
               data-es="Copiar el código" data-en="Copy the code">Copiar el código</button>
       <span class="tip" role="status"></span>
     </span>
-    <code id="code" hidden></code>
-    <div class="hint" data-es="Si no se abre, copia el código, abre ¿Hoyo en uno? y pulsa «Pegar resultado»: juegas contra su fantasma."
+    <code class="android-only" id="code" hidden></code>
+    <div class="hint android-only" data-es="Si no se abre, copia el código, abre ¿Hoyo en uno? y pulsa «Pegar resultado»: juegas contra su fantasma."
          data-en="If it does not open, copy the code, open Putt Dash and tap “Paste a result”: you play against their ghost.">Copia el código y pégalo en el juego.</div>
-    <a class="btn alt" href="https://play.google.com/store/apps/details?id=com.jorgelillo.minigolf"
+    <div class="hint ios-only" data-es="El juego es solo para Android." data-en="The game is only for Android.">El juego es solo para Android.</div>
+    <a class="btn alt android-only" href="https://play.google.com/store/apps/details?id=com.jorgelillo.minigolf"
        data-es="Instalar desde Google Play" data-en="Get it on Google Play">Instalar desde Google Play</a>
   </div>
   <footer><a href="/privacy/minigolf/" data-es="Política de privacidad" data-en="Privacy policy">Política de privacidad</a></footer>
@@ -96,6 +98,9 @@
 const es = (navigator.language || "es").toLowerCase().startsWith("es");
 const lang = es ? "es" : "en";
 document.documentElement.lang = lang;
+// An iPad says it is a Mac, but no Mac has a touch screen.
+const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+document.documentElement.classList.toggle("ios", ios);
 document.querySelectorAll("[data-" + lang + "]").forEach(el => { el.textContent = el.dataset[lang]; });
 
 // game/courses.gd, in order: a code names a hole by its index in this list.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- The hashes must change with the inline script and style below (scripts/check_csp.py). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-WawSb8Xee/1qFdbN7/GUxcUXPswPSCmF/hDuLbP/IMY='; style-src 'sha256-Pc5DZznGoQTofVaYYdOEvDZ7luEhH4j82p+taLGw4Uk='; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-ELvPduCcE6i9vTpwLuX6XCd2vMjEQ8SxVICdQoJwDqI='; style-src 'sha256-QqUicba+HZL+Bcjps4jrY6F7g5ocTVQNOcU24GfWkK0='; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Quién miente? · Paquete de palabras</title>
 <meta name="description" content="Un paquete de palabras para el juego del impostor ¿Quién miente?">
@@ -29,6 +29,7 @@
   .btn.alt { background: transparent; color: var(--ink); border: 1px solid rgba(240, 238, 255, .25); }
   small { color: var(--muted); display: block; margin-top: 12px; } small a { color: var(--muted); }
   [hidden] { display: none !important; }
+  .ios .android-only, :root:not(.ios) .ios-only { display: none !important; }
 </style>
 </head>
 <body>
@@ -40,9 +41,10 @@
      data-en="For playing the impostor game with your friends in Who's lying?. The words aren't shown here: no spoilers!">Para jugar al impostor.</p>
   <p id="error" hidden data-es="Este enlace no contiene un paquete (o ha llegado cortado)." data-en="This link has no pack in it (or it got cut off).">Enlace no válido.</p>
   <a class="btn" id="open" href="#" hidden data-es="Añadir a la app" data-en="Add it in the app">Añadir a la app</a>
-  <a class="btn alt" id="play" href="https://play.google.com/store/apps/details?id=com.jorgelillo.whoslying"
+  <p class="ios-only" data-es="La app es solo para Android, pero se juega con un solo móvil: basta con que alguien del grupo la tenga." data-en="The app is only for Android, but one phone is enough to play: somebody in the group just needs to have it.">La app es solo para Android, pero se juega con un solo móvil: basta con que alguien del grupo la tenga.</p>
+  <a class="btn alt android-only" id="play" href="https://play.google.com/store/apps/details?id=com.jorgelillo.whoslying"
      data-es="Instalar desde Google Play" data-en="Get it on Google Play">Instalar desde Google Play</a>
-  <small data-es="Si no la tienes, instálala y vuelve a tocar el enlace." data-en="If you don't have it, install it and tap the link again.">Si no la tienes, instálala y vuelve a tocar el enlace.</small>
+  <small class="android-only" data-es="Si no la tienes, instálala y vuelve a tocar el enlace." data-en="If you don't have it, install it and tap the link again.">Si no la tienes, instálala y vuelve a tocar el enlace.</small>
   <small><a href="/privacy/whos-lying/" data-es="Política de privacidad" data-en="Privacy policy">Política de privacidad</a></small>
 </main>
 <script>
@@ -51,6 +53,9 @@
 const es = (navigator.language || "es").toLowerCase().startsWith("es");
 const lang = es ? "es" : "en";
 document.documentElement.lang = lang;
+// An iPad says it is a Mac, but no Mac has a touch screen.
+const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+document.documentElement.classList.toggle("ios", ios);
 document.querySelectorAll("[data-" + lang + "]").forEach(el => { el.textContent = el.dataset[lang]; });
 const code = location.hash.slice(1) || new URLSearchParams(location.search).get("d") || "";
 

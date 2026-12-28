@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- The hashes must change with the inline script and style below (scripts/check_csp.py). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-KXwj1DtSQ/ibC7sVHho32GWbVwynKJPmubDzQ8Jv/ig='; style-src 'sha256-qUx6zExIh6zCne5CJ1/57S4poNWyjMdN0V/ugTrgytA='; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-MrH26tpD8HPLCuReu8i/zlHpxWHnm6XyU+vPjo8bKrQ='; style-src 'sha256-Vj/PVjhYOlmUXAck63BBbOUBNS/9M6JsBO3czvYMifY='; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Te pilla la chancla? · Reto</title>
 <meta name="description" content="Te han retado en ¿Te pilla la chancla?: la misma partida, las mismas chanclas.">
@@ -29,6 +29,7 @@
   .btn.alt { background: transparent; color: var(--ink); border: 1px solid rgba(60, 40, 40, .3); }
   small { color: var(--muted); display: block; margin-top: 12px; } small a { color: var(--muted); }
   [hidden] { display: none !important; }
+  .ios .android-only, :root:not(.ios) .ios-only { display: none !important; }
 </style>
 </head>
 <body>
@@ -39,9 +40,10 @@
   <div class="score" id="score" hidden></div>
   <p id="error" hidden data-es="Este enlace no contiene un reto (o ha llegado cortado)." data-en="This link has no challenge in it (or it got cut off).">Enlace no válido.</p>
   <a class="btn" id="open" href="#" hidden data-es="Aceptar el reto en la app" data-en="Take it on in the app">Aceptar el reto en la app</a>
-  <a class="btn alt" id="play" href="https://play.google.com/store/apps/details?id=com.jorgelillo.slipper"
+  <p class="ios-only" data-es="El juego es solo para Android." data-en="The game is only for Android.">El juego es solo para Android.</p>
+  <a class="btn alt android-only" id="play" href="https://play.google.com/store/apps/details?id=com.jorgelillo.slipper"
      data-es="Instalar desde Google Play" data-en="Get it on Google Play">Instalar desde Google Play</a>
-  <small data-es="Si no la tienes, instálala y vuelve a tocar el enlace." data-en="If you don't have it, install it and tap the link again.">Si no la tienes, instálala y vuelve a tocar el enlace.</small>
+  <small class="android-only" data-es="Si no la tienes, instálala y vuelve a tocar el enlace." data-en="If you don't have it, install it and tap the link again.">Si no la tienes, instálala y vuelve a tocar el enlace.</small>
   <small><a href="/privacy/slipper/" data-es="Política de privacidad" data-en="Privacy policy">Política de privacidad</a></small>
 </main>
 <script>
@@ -50,6 +52,9 @@
 const es = (navigator.language || "es").toLowerCase().startsWith("es");
 const lang = es ? "es" : "en";
 document.documentElement.lang = lang;
+// An iPad says it is a Mac, but no Mac has a touch screen.
+const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+document.documentElement.classList.toggle("ios", ios);
 document.querySelectorAll("[data-" + lang + "]").forEach(el => { el.textContent = el.dataset[lang]; });
 const code = location.hash.slice(1) || new URLSearchParams(location.search).get("d") || "";
 

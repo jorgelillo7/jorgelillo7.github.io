@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- The hashes must change with the inline script and style below (scripts/check_csp.py). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-qsIH2rEjuHLlqC+gnY1io3pqzsFBupjLrUeEapZV6kM='; style-src 'sha256-n9uj4HZkyN006AutAXagEdMTIY0DMknIBbjZMRKUqTg='; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-BO6wYRE4tTD59vhcQxny43MydHli5QH8sF5QS4A4ylQ='; style-src 'sha256-oyVKVUeownB9tZxv6GD/b0rnlfh7tEC9fH46e68mu00='; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Solo quedará uno? · Last one standing?</title>
 <meta name="description" content="Un torneo compartido desde la app ¿Solo quedará uno?">
@@ -44,6 +44,7 @@
   .error { text-align: center; padding: 48px 8px; }
   footer { text-align: center; margin-top: 18px; font-size: .85rem; } footer a { color: var(--muted); }
   [hidden] { display: none !important; }
+  .ios .android-only, :root:not(.ios) .ios-only { display: none !important; }
 </style>
 </head>
 <body>
@@ -58,10 +59,11 @@
     <p data-es="Este enlace no contiene un torneo (o ha llegado cortado)." data-en="This link has no tournament in it (or it got cut off).">Este enlace no contiene un torneo.</p>
   </div>
   <div class="cta">
-    <div data-es="Llévalo a tu móvil y apunta los resultados con la app gratuita ¿Solo quedará uno?"
+    <div class="android-only" data-es="Llévalo a tu móvil y apunta los resultados con la app gratuita ¿Solo quedará uno?"
          data-en="Take it to your phone and keep the results with the free app Last one standing?">Llévalo a tu móvil con la app.</div>
     <a class="btn" id="open" href="#" hidden data-es="Abrir en la app" data-en="Open in the app">Abrir en la app</a>
-    <a class="btn alt" id="play" href="https://play.google.com/store/apps/details?id=com.jorgelillo.tournaments"
+    <div class="ios-only" data-es="La app para apuntar los resultados es solo para Android." data-en="The app that keeps the results is only for Android.">La app para apuntar los resultados es solo para Android.</div>
+    <a class="btn alt android-only" id="play" href="https://play.google.com/store/apps/details?id=com.jorgelillo.tournaments"
        data-es="Instalar desde Google Play" data-en="Get it on Google Play">Instalar desde Google Play</a>
   </div>
   <footer><a href="/privacy/tournaments/" data-es="Política de privacidad" data-en="Privacy policy">Política de privacidad</a></footer>
@@ -72,6 +74,9 @@
 const es = (navigator.language || "es").toLowerCase().startsWith("es");
 const lang = es ? "es" : "en";
 document.documentElement.lang = lang;
+// An iPad says it is a Mac, but no Mac has a touch screen.
+const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+document.documentElement.classList.toggle("ios", ios);
 document.querySelectorAll("[data-" + lang + "]").forEach(el => { el.textContent = el.dataset[lang]; });
 const T = es
   ? { final: "Final", semi: "Semifinales", quarter: "Cuartos", r16: "Octavos", round: n => "Ronda " + n, bye: n => n + " pasa directo",
