@@ -31,7 +31,7 @@
 <link rel="preload" href="/assets/fonts/jersey-15-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/theme.js?v=1"></script>
 <link rel="stylesheet" href="/assets/site.css?v=6">
-<link rel="stylesheet" href="/assets/lillomon.css?v=2">
+<link rel="stylesheet" href="/assets/lillomon.css?v=3">
 </head>
 <body class="home lillomon">
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -84,8 +84,8 @@
       <h2>El Camino de los Sellos</h2>
       <p class="intro-text">Cada pueblo está dibujado a partir del de verdad, algo más junto para que quepa en el móvil. Cada sello abre más camino: con uno te ganas la bici, con otro la linterna, con otro la barca.</p>
       <figure class="whole">
-        <a class="zoom" href="/assets/lillomon/grande/mapa.webp"><img src="/assets/lillomon/mapa-720.webp" srcset="/assets/lillomon/mapa-720.webp 720w, /assets/lillomon/mapa-1000.webp 1000w, /assets/lillomon/mapa-1600.webp 1600w, /assets/lillomon/mapa-2400.webp 2400w" sizes="(min-width: 68rem) 65.5rem, 94vw" alt="Mapa del Camino de los Sellos: sale de Coslada, al oeste, y pasa por San Fernando, Mejorada, Torrejón, Paracuellos, Alcalá, Los Santos de la Humosa, Meco y Rivas hasta llegar a Vallecas. De Vallecas sale otro camino que vuelve a Coslada por Vicálvaro. Al este, pasado Meco, el camino sigue por Azuqueca y Guadalajara hasta Hita." width="1000" height="621" loading="lazy"></a>
-        <figcaption>El Camino, de punta a punta. Los números son el orden de los sellos; Vicálvaro, Velilla, Azuqueca, Guadalajara y Hita van sin él porque no dan sello. Debajo va tramo a tramo; los carteles son los del juego, tal cual. Toca un mapa para verlo a tamaño completo y acercarte.</figcaption>
+        <a class="zoom" href="/assets/lillomon/grande/mapa.webp"><img src="/assets/lillomon/mapa-720.webp" srcset="/assets/lillomon/mapa-720.webp 720w, /assets/lillomon/mapa-1000.webp 1000w, /assets/lillomon/mapa-1600.webp 1600w, /assets/lillomon/mapa-2400.webp 2400w" sizes="(min-width: 68rem) 65.5rem, 94vw" alt="Mapa del Camino de los Sellos: sale de Coslada, al oeste, y pasa por San Fernando, Mejorada, Torrejón, Paracuellos, Alcalá, Los Santos de la Humosa, Meco y Rivas hasta llegar a Vallecas. De Vallecas sale otro camino que vuelve a Coslada por Vicálvaro. Al este, pasado Meco, el camino sigue por Azuqueca y Guadalajara hasta Hita; una línea discontinua rodea ese tramo, con el rótulo «Zona extra · después de la Lillostela»." width="1000" height="621" loading="lazy"></a>
+        <figcaption>El Camino, de punta a punta. Los números son el orden de los sellos; Vicálvaro, Velilla, Azuqueca, Guadalajara y Hita van sin él porque no dan sello. La línea discontinua rodea la zona extra: el camino del este, que se anda después de la Lillostela. Debajo va tramo a tramo; los carteles son los del juego, tal cual. Toca un mapa para verlo a tamaño completo y acercarte.</figcaption>
       </figure>
       <nav aria-label="Ir a un tramo del mapa">
         <ol class="stops">
@@ -100,9 +100,9 @@
           <li><a href="#rivas"><span class="num">8</span>Rivas</a></li>
           <li><a href="#vallecas"><span class="num">9</span>Vallecas</a></li>
           <li><a href="#vicalvaro"><span class="num home-mark"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 10.5 3.5 4h5l3 6.5z"/></svg></span>Vicálvaro</a></li>
-          <li><a href="#azuqueca"><span class="num home-mark"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 10.5 3.5 4h5l3 6.5z"/></svg></span>Azuqueca</a></li>
-          <li><a href="#guadalajara"><span class="num home-mark"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 10.5 3.5 4h5l3 6.5z"/></svg></span>Guadalajara</a></li>
-          <li><a href="#hita"><span class="num home-mark"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 10.5 3.5 4h5l3 6.5z"/></svg></span>Hita</a></li>
+          <li class="extra"><a href="#azuqueca"><span class="num home-mark"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 10.5 3.5 4h5l3 6.5z"/></svg></span>Azuqueca <span class="extra-word">extra</span></a></li>
+          <li class="extra"><a href="#guadalajara"><span class="num home-mark"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 10.5 3.5 4h5l3 6.5z"/></svg></span>Guadalajara <span class="extra-word">extra</span></a></li>
+          <li class="extra"><a href="#hita"><span class="num home-mark"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 10.5 3.5 4h5l3 6.5z"/></svg></span>Hita <span class="extra-word">extra</span></a></li>
         </ol>
       </nav>
       <ol class="stretches">
@@ -172,19 +172,22 @@
           <p>Con el noveno sello se abre el camino que une Coslada y Vallecas a pie: las lagunas, el pueblo y un cerro pelado desde el que se ve todo.</p>
           <blockquote>CERRO ALMODÓVAR. 726 metros. Arriba no hay nada. Por eso se ve todo. Mira al norte.</blockquote>
         </li>
-        <li id="azuqueca">
+        <li id="azuqueca" class="extra">
+          <p class="extra-word">Zona extra · después de la Lillostela</p>
           <h3><span class="num home-mark"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 10.5 3.5 4h5l3 6.5z"/></svg></span>Azuqueca de Henares</h3>
           <a class="zoom" href="/assets/lillomon/grande/azuqueca.webp"><img src="/assets/lillomon/azuqueca-520.webp" srcset="/assets/lillomon/azuqueca-520.webp 520w, /assets/lillomon/azuqueca-840.webp 840w, /assets/lillomon/azuqueca-1280.webp 1280w" sizes="(min-width: 68rem) 31rem, (min-width: 48em) 46vw, 92vw" alt="Mapa del tramo de Azuqueca de Henares: Villanueva de la Torre, Alovera, Camino de los Tractores, Azuqueca de Henares y Lagunas de Azuqueca." width="840" height="630" loading="lazy"></a>
           <p>Pasado Meco se acaba Madrid y sigue el camino: el de los tractores, Villanueva, Alovera con su playa por hacer, y Azuqueca, con estación y lagunas.</p>
           <blockquote>AZUQUECA DE HENARES. Dicen que el nombre viene de «la callecita». Luego le pusieron un polígono, una estación y cuatro chimeneas. La callecita sigue.</blockquote>
         </li>
-        <li id="guadalajara">
+        <li id="guadalajara" class="extra">
+          <p class="extra-word">Zona extra · después de la Lillostela</p>
           <h3><span class="num home-mark"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 10.5 3.5 4h5l3 6.5z"/></svg></span>Guadalajara</h3>
           <a class="zoom" href="/assets/lillomon/grande/guadalajara.webp"><img src="/assets/lillomon/guadalajara-520.webp" srcset="/assets/lillomon/guadalajara-520.webp 520w, /assets/lillomon/guadalajara-840.webp 840w, /assets/lillomon/guadalajara-1280.webp 1280w" sizes="(min-width: 68rem) 31rem, (min-width: 48em) 46vw, 92vw" alt="Mapa del tramo de Guadalajara: el puente, Guadalajara, la Calle Mayor y San Roque." width="840" height="630" loading="lazy"></a>
           <p>Se entra por el puente viejo sobre el Henares. Arriba, el palacio, las ruinas del alcázar, la Calle Mayor y el paseo de San Roque.</p>
           <blockquote>PUENTE SOBRE EL HENARES. Lo más viejo de la ciudad: tiene mil años largos. Durante siglos se creyó romano. No le molestó.</blockquote>
         </li>
-        <li id="hita">
+        <li id="hita" class="extra">
+          <p class="extra-word">Zona extra · después de la Lillostela</p>
           <h3><span class="num home-mark"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 10.5 3.5 4h5l3 6.5z"/></svg></span>Hita</h3>
           <a class="zoom" href="/assets/lillomon/grande/hita.webp"><img src="/assets/lillomon/hita-520.webp" srcset="/assets/lillomon/hita-520.webp 520w, /assets/lillomon/hita-840.webp 840w, /assets/lillomon/hita-1280.webp 1280w" sizes="(min-width: 68rem) 31rem, (min-width: 48em) 46vw, 92vw" alt="Mapa del tramo de Hita: La Campiña e Hita." width="840" height="630" loading="lazy"></a>
           <p>El final del camino del este: la campiña, con su río, y un cerro con un pueblo encima, casas excavadas en la tierra roja y una puerta en la muralla.</p>

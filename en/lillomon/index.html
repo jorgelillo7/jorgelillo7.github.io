@@ -31,7 +31,7 @@
 <link rel="preload" href="/assets/fonts/jersey-15-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/theme.js?v=1"></script>
 <link rel="stylesheet" href="/assets/site.css?v=6">
-<link rel="stylesheet" href="/assets/lillomon.css?v=2">
+<link rel="stylesheet" href="/assets/lillomon.css?v=3">
 </head>
 <body class="home lillomon">
 <a class="skip" href="#main">Skip to content</a>
@@ -84,8 +84,8 @@
       <h2>The Way of Stamps</h2>
       <p class="intro-text">Each town is drawn from the real one, a little closer together so that it fits on a phone. Every stamp opens more road: one earns you the bike, another the lantern, another the boat.</p>
       <figure class="whole">
-        <a class="zoom" href="/assets/lillomon/grande/mapa.webp"><img src="/assets/lillomon/mapa-720.webp" srcset="/assets/lillomon/mapa-720.webp 720w, /assets/lillomon/mapa-1000.webp 1000w, /assets/lillomon/mapa-1600.webp 1600w, /assets/lillomon/mapa-2400.webp 2400w" sizes="(min-width: 68rem) 65.5rem, 94vw" alt="Map of the Way of Stamps: it leaves Coslada, in the west, and goes through San Fernando, Mejorada, Torrejón, Paracuellos, Alcalá, Los Santos de la Humosa, Meco and Rivas until it reaches Vallecas. From Vallecas another road goes back to Coslada through Vicálvaro. In the east, past Meco, the road goes on through Azuqueca and Guadalajara as far as Hita." width="1000" height="621" loading="lazy"></a>
-        <figcaption>The Way from end to end. The numbers are the order of the stamps; Vicálvaro, Velilla, Azuqueca, Guadalajara and Hita have none because they give no stamp. Below it goes stretch by stretch; the signs are the game’s own, word for word. Tap a map to open it full size and zoom in.</figcaption>
+        <a class="zoom" href="/assets/lillomon/grande/mapa-en.webp"><img src="/assets/lillomon/mapa-en-720.webp" srcset="/assets/lillomon/mapa-en-720.webp 720w, /assets/lillomon/mapa-en-1000.webp 1000w, /assets/lillomon/mapa-en-1600.webp 1600w, /assets/lillomon/mapa-en-2400.webp 2400w" sizes="(min-width: 68rem) 65.5rem, 94vw" alt="Map of the Way of Stamps: it leaves Coslada, in the west, and goes through San Fernando, Mejorada, Torrejón, Paracuellos, Alcalá, Los Santos de la Humosa, Meco and Rivas until it reaches Vallecas. From Vallecas another road goes back to Coslada through Vicálvaro. In the east, past Meco, the road goes on through Azuqueca and Guadalajara as far as Hita; a dashed line goes round that stretch, labelled “Extra zone · after the Lillostela”." width="1000" height="621" loading="lazy"></a>
+        <figcaption>The Way from end to end. The numbers are the order of the stamps; Vicálvaro, Velilla, Azuqueca, Guadalajara and Hita have none because they give no stamp. The dashed line goes round the extra zone: the road east, walked after the Lillostela. Below it goes stretch by stretch; the signs are the game’s own, word for word. Tap a map to open it full size and zoom in.</figcaption>
       </figure>
       <nav aria-label="Go to a stretch of the map">
         <ol class="stops">
@@ -100,9 +100,9 @@
           <li><a href="#rivas"><span class="num">8</span>Rivas</a></li>
           <li><a href="#vallecas"><span class="num">9</span>Vallecas</a></li>
           <li><a href="#vicalvaro"><span class="num home-mark"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 10.5 3.5 4h5l3 6.5z"/></svg></span>Vicálvaro</a></li>
-          <li><a href="#azuqueca"><span class="num home-mark"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 10.5 3.5 4h5l3 6.5z"/></svg></span>Azuqueca</a></li>
-          <li><a href="#guadalajara"><span class="num home-mark"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 10.5 3.5 4h5l3 6.5z"/></svg></span>Guadalajara</a></li>
-          <li><a href="#hita"><span class="num home-mark"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 10.5 3.5 4h5l3 6.5z"/></svg></span>Hita</a></li>
+          <li class="extra"><a href="#azuqueca"><span class="num home-mark"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 10.5 3.5 4h5l3 6.5z"/></svg></span>Azuqueca <span class="extra-word">extra</span></a></li>
+          <li class="extra"><a href="#guadalajara"><span class="num home-mark"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 10.5 3.5 4h5l3 6.5z"/></svg></span>Guadalajara <span class="extra-word">extra</span></a></li>
+          <li class="extra"><a href="#hita"><span class="num home-mark"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 10.5 3.5 4h5l3 6.5z"/></svg></span>Hita <span class="extra-word">extra</span></a></li>
         </ol>
       </nav>
       <ol class="stretches">
@@ -172,19 +172,22 @@
           <p>The ninth stamp opens the road that joins Coslada and Vallecas on foot: the lagoons, the village and a bald hill from which you can see everything.</p>
           <blockquote>ALMODÓVAR HILL. 726 metres. There is nothing up here. That is why you can see everything. Look north.</blockquote>
         </li>
-        <li id="azuqueca">
+        <li id="azuqueca" class="extra">
+          <p class="extra-word">Extra zone · after the Lillostela</p>
           <h3><span class="num home-mark"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 10.5 3.5 4h5l3 6.5z"/></svg></span>Azuqueca de Henares</h3>
           <a class="zoom" href="/assets/lillomon/grande/azuqueca-en.webp"><img src="/assets/lillomon/azuqueca-en-520.webp" srcset="/assets/lillomon/azuqueca-en-520.webp 520w, /assets/lillomon/azuqueca-en-840.webp 840w, /assets/lillomon/azuqueca-en-1280.webp 1280w" sizes="(min-width: 68rem) 31rem, (min-width: 48em) 46vw, 92vw" alt="Map of the Azuqueca de Henares stretch: Villanueva de la Torre, Alovera, The Tractor Track, Azuqueca de Henares and The Ponds of Azuqueca." width="840" height="630" loading="lazy"></a>
           <p>Past Meco the region of Madrid ends and the road goes on: the tractor track, Villanueva, Alovera with its beach still to be built, and Azuqueca, with a station and its ponds.</p>
           <blockquote>AZUQUECA DE HENARES. They say the name comes from «the little street». Then it got an industrial estate, a station and four chimneys. The little street is still there.</blockquote>
         </li>
-        <li id="guadalajara">
+        <li id="guadalajara" class="extra">
+          <p class="extra-word">Extra zone · after the Lillostela</p>
           <h3><span class="num home-mark"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 10.5 3.5 4h5l3 6.5z"/></svg></span>Guadalajara</h3>
           <a class="zoom" href="/assets/lillomon/grande/guadalajara-en.webp"><img src="/assets/lillomon/guadalajara-en-520.webp" srcset="/assets/lillomon/guadalajara-en-520.webp 520w, /assets/lillomon/guadalajara-en-840.webp 840w, /assets/lillomon/guadalajara-en-1280.webp 1280w" sizes="(min-width: 68rem) 31rem, (min-width: 48em) 46vw, 92vw" alt="Map of the Guadalajara stretch: The Bridge, Guadalajara, Calle Mayor and San Roque." width="840" height="630" loading="lazy"></a>
           <p>You come in over the old bridge on the Henares. Up the hill are the palace, the ruins of the castle, Calle Mayor and the walk of San Roque.</p>
           <blockquote>BRIDGE OVER THE HENARES. The oldest thing in town: a good thousand years. For centuries it was taken for Roman. It did not mind.</blockquote>
         </li>
-        <li id="hita">
+        <li id="hita" class="extra">
+          <p class="extra-word">Extra zone · after the Lillostela</p>
           <h3><span class="num home-mark"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 10.5 3.5 4h5l3 6.5z"/></svg></span>Hita</h3>
           <a class="zoom" href="/assets/lillomon/grande/hita-en.webp"><img src="/assets/lillomon/hita-en-520.webp" srcset="/assets/lillomon/hita-en-520.webp 520w, /assets/lillomon/hita-en-840.webp 840w, /assets/lillomon/hita-en-1280.webp 1280w" sizes="(min-width: 68rem) 31rem, (min-width: 48em) 46vw, 92vw" alt="Map of the Hita stretch: The Countryside and Hita." width="840" height="630" loading="lazy"></a>
           <p>The end of the road east: the countryside, with its river, and a hill with a village on top, houses dug into the red earth and a gate in the wall.</p>
