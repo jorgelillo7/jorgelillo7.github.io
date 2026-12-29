@@ -77,6 +77,12 @@
   border: 3px solid var(--g-ink); background: var(--g-board); color: var(--g-paper);
   font: 400 1.25rem/1.2 var(--pixel); letter-spacing: 0.01em; text-wrap: pretty;
 }
+/* The road east, walked after the tale: dashes, and the word beside them */
+.stops .extra a { background: transparent; color: var(--g-paper); border: 2px dashed var(--g-paper); }
+.stops .extra a:hover { background: rgb(248 246 234 / 0.12); }
+.stretches .extra { padding: 1rem; border: 3px dashed var(--g-paper); }
+.extra-word { font: 400 1.125rem/1 var(--pixel); letter-spacing: 0.02em; text-transform: uppercase; }
+.stretches .extra-word { display: block; margin: 0 0 0.625rem; color: var(--g-paper); max-width: none; }
 .end-note { margin: 3rem 0 0; color: var(--g-pale); max-width: 40rem; }
 
 /* Screens of the game */
