@@ -68,7 +68,7 @@
 .num.home-mark { background: #1f6f66; }
 .num svg { width: 1.125rem; height: 1.125rem; fill: currentColor; }
 .stretches { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem 2.5rem; margin: 3rem 0 0; padding: 0; list-style: none; }
-.stretches li { scroll-margin-top: 4.5rem; }
+.stretches li, .stretches h3 [id] { scroll-margin-top: 4.5rem; }
 .stretches h3 { display: flex; align-items: center; gap: 0.625rem; margin: 0 0 0.75rem; font-size: 2rem; line-height: 1; }
 .stretches p { margin: 0.75rem 0 0; color: var(--g-pale); max-width: 36rem; text-wrap: pretty; }
 /* One of the game's road signs */
