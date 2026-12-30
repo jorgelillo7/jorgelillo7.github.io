@@ -31,7 +31,7 @@
 <link rel="preload" href="/assets/fonts/jersey-15-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/theme.js?v=1"></script>
 <link rel="stylesheet" href="/assets/site.css?v=6">
-<link rel="stylesheet" href="/assets/lillomon.css?v=3">
+<link rel="stylesheet" href="/assets/lillomon.css?v=4">
 </head>
 <body class="home lillomon">
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -84,8 +84,8 @@
       <h2>El Camino de los Sellos</h2>
       <p class="intro-text">Cada pueblo está dibujado a partir del de verdad, algo más junto para que quepa en el móvil. Cada sello abre más camino: con uno te ganas la bici, con otro la linterna, con otro la barca.</p>
       <figure class="whole">
-        <a class="zoom" href="/assets/lillomon/grande/mapa.webp"><img src="/assets/lillomon/mapa-720.webp" srcset="/assets/lillomon/mapa-720.webp 720w, /assets/lillomon/mapa-1000.webp 1000w, /assets/lillomon/mapa-1600.webp 1600w, /assets/lillomon/mapa-2400.webp 2400w" sizes="(min-width: 68rem) 65.5rem, 94vw" alt="Mapa del Camino de los Sellos: sale de Coslada, al oeste, y pasa por San Fernando, Mejorada, Torrejón, Paracuellos, Alcalá, Los Santos de la Humosa, Meco y Rivas hasta llegar a Vallecas. De Vallecas sale otro camino que vuelve a Coslada por Vicálvaro. Al este, pasado Meco, el camino sigue por Azuqueca y Guadalajara hasta Hita; una línea discontinua rodea ese tramo, con el rótulo «Zona extra · después de la Lillostela»." width="1000" height="621" loading="lazy"></a>
-        <figcaption>El Camino, de punta a punta. Los números son el orden de los sellos; Vicálvaro, Velilla, Azuqueca, Guadalajara y Hita van sin él porque no dan sello. La línea discontinua rodea la zona extra: el camino del este, que se anda después de la Lillostela. Debajo va tramo a tramo; los carteles son los del juego, tal cual. Toca un mapa para verlo a tamaño completo y acercarte.</figcaption>
+        <a class="zoom" href="/assets/lillomon/grande/mapa.webp"><img src="/assets/lillomon/mapa-720.webp" srcset="/assets/lillomon/mapa-720.webp 720w, /assets/lillomon/mapa-1000.webp 1000w, /assets/lillomon/mapa-1600.webp 1600w, /assets/lillomon/mapa-2400.webp 2400w" sizes="(min-width: 68rem) 65.5rem, 94vw" alt="Mapa del Camino de los Sellos: sale de Coslada, al oeste, y pasa por San Fernando, Mejorada, Torrejón, Paracuellos, Alcalá, Los Santos de la Humosa, Meco y Rivas hasta llegar a Vallecas. De Vallecas sale otro camino que vuelve a Coslada por Vicálvaro. Cerca de Los Santos quedan Villalbilla y Los Hueros, y junto a Rivas, Velilla. Al este, pasado Meco, el camino sigue por Villanueva, Alovera, Azuqueca y Guadalajara hasta Hita; una línea discontinua rodea ese tramo, con el rótulo «Zona extra · después de la Lillostela»." width="1000" height="621" loading="lazy"></a>
+        <figcaption>El Camino, de punta a punta. Los números son el orden de los sellos; los pueblos con el cartel más pequeño no dan sello. La línea discontinua rodea la zona extra: el camino del este, que se anda después de la Lillostela. Debajo va tramo a tramo; los carteles son los del juego, tal cual. Toca un mapa para verlo a tamaño completo y acercarte.</figcaption>
       </figure>
       <nav aria-label="Ir a un tramo del mapa">
         <ol class="stops">
@@ -96,10 +96,15 @@
           <li><a href="#paracuellos"><span class="num">4</span>Paracuellos</a></li>
           <li><a href="#alcala"><span class="num">5</span>Alcalá</a></li>
           <li><a href="#los-santos"><span class="num">6</span>Los Santos</a></li>
+          <li><a href="#villalbilla"><span class="num home-mark"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 10.5 3.5 4h5l3 6.5z"/></svg></span>Villalbilla</a></li>
+          <li><a href="#los-hueros"><span class="num home-mark"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 10.5 3.5 4h5l3 6.5z"/></svg></span>Los Hueros</a></li>
           <li><a href="#meco"><span class="num">7</span>Meco</a></li>
           <li><a href="#rivas"><span class="num">8</span>Rivas</a></li>
+          <li><a href="#velilla"><span class="num home-mark"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 10.5 3.5 4h5l3 6.5z"/></svg></span>Velilla</a></li>
           <li><a href="#vallecas"><span class="num">9</span>Vallecas</a></li>
           <li><a href="#vicalvaro"><span class="num home-mark"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 10.5 3.5 4h5l3 6.5z"/></svg></span>Vicálvaro</a></li>
+          <li class="extra"><a href="#villanueva"><span class="num home-mark"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 10.5 3.5 4h5l3 6.5z"/></svg></span>Villanueva <span class="extra-word">extra</span></a></li>
+          <li class="extra"><a href="#alovera"><span class="num home-mark"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 10.5 3.5 4h5l3 6.5z"/></svg></span>Alovera <span class="extra-word">extra</span></a></li>
           <li class="extra"><a href="#azuqueca"><span class="num home-mark"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 10.5 3.5 4h5l3 6.5z"/></svg></span>Azuqueca <span class="extra-word">extra</span></a></li>
           <li class="extra"><a href="#guadalajara"><span class="num home-mark"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 10.5 3.5 4h5l3 6.5z"/></svg></span>Guadalajara <span class="extra-word">extra</span></a></li>
           <li class="extra"><a href="#hita"><span class="num home-mark"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 10.5 3.5 4h5l3 6.5z"/></svg></span>Hita <span class="extra-word">extra</span></a></li>
@@ -143,8 +148,8 @@
           <blockquote>COMPLUTUM. Ciudad romana. Aquí hubo foro, termas y atascos de carros. Hay cosas que no cambian.</blockquote>
         </li>
         <li id="los-santos">
-          <h3><span class="num">6</span>Los Santos de la Humosa</h3>
-          <a class="zoom" href="/assets/lillomon/grande/los-santos.webp"><img src="/assets/lillomon/los-santos-520.webp" srcset="/assets/lillomon/los-santos-520.webp 520w, /assets/lillomon/los-santos-840.webp 840w, /assets/lillomon/los-santos-1280.webp 1280w" sizes="(min-width: 68rem) 31rem, (min-width: 48em) 46vw, 92vw" alt="Mapa del tramo de Los Santos de la Humosa: Los Hueros, Los Cerros, Villalbilla, Las Cárcavas, Los Santos de la Humosa y Camino de la Ermita." width="840" height="630" loading="lazy"></a>
+          <h3><span class="num">6</span><span>Los Santos, <span id="villalbilla">Villalbilla</span> y <span id="los-hueros">Los Hueros</span></span></h3>
+          <a class="zoom" href="/assets/lillomon/grande/los-santos.webp"><img src="/assets/lillomon/los-santos-520.webp" srcset="/assets/lillomon/los-santos-520.webp 520w, /assets/lillomon/los-santos-840.webp 840w, /assets/lillomon/los-santos-1280.webp 1280w" sizes="(min-width: 68rem) 31rem, (min-width: 48em) 46vw, 92vw" alt="Mapa del tramo de Los Santos, Villalbilla y Los Hueros: Los Hueros, Los Cerros, Villalbilla, Las Cárcavas, Los Santos de la Humosa y Camino de la Ermita." width="840" height="630" loading="lazy"></a>
           <p>Cerros, un pueblo con lavadero y las cárcavas, blancas de arriba abajo.</p>
           <blockquote>LAS CÁRCAVAS. Terreno blanco y blando. No se salga del camino. Si no hay camino, no se salga de usted.</blockquote>
         </li>
@@ -155,8 +160,8 @@
           <blockquote>MECO. Ha llegado usted. No se lo esperaba ni Meco.</blockquote>
         </li>
         <li id="rivas">
-          <h3><span class="num">8</span>Rivas</h3>
-          <a class="zoom" href="/assets/lillomon/grande/rivas.webp"><img src="/assets/lillomon/rivas-520.webp" srcset="/assets/lillomon/rivas-520.webp 520w, /assets/lillomon/rivas-840.webp 840w, /assets/lillomon/rivas-1280.webp 1280w" sizes="(min-width: 68rem) 31rem, (min-width: 48em) 46vw, 92vw" alt="Mapa del tramo de Rivas: Covibar, Centro, Jarama abajo, Velilla de San Antonio, Laguna de El Campillo y Los Cortados." width="840" height="630" loading="lazy"></a>
+          <h3><span class="num">8</span><span>Rivas y <span id="velilla">Velilla</span></span></h3>
+          <a class="zoom" href="/assets/lillomon/grande/rivas.webp"><img src="/assets/lillomon/rivas-520.webp" srcset="/assets/lillomon/rivas-520.webp 520w, /assets/lillomon/rivas-840.webp 840w, /assets/lillomon/rivas-1280.webp 1280w" sizes="(min-width: 68rem) 31rem, (min-width: 48em) 46vw, 92vw" alt="Mapa del tramo de Rivas y Velilla: Covibar, Centro, Jarama abajo, Velilla de San Antonio, Laguna de El Campillo y Los Cortados." width="840" height="630" loading="lazy"></a>
           <p>Desde Mejorada se baja en barca por el Jarama, con parada en Velilla si apetece. Después, la laguna y los cortados.</p>
           <blockquote>LAGUNA DE EL CAMPILLO. Antes, gravera. La hizo una excavadora y la terminaron los patos.</blockquote>
         </li>
@@ -174,8 +179,8 @@
         </li>
         <li id="azuqueca" class="extra">
           <p class="extra-word">Zona extra · después de la Lillostela</p>
-          <h3><span class="num home-mark"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 10.5 3.5 4h5l3 6.5z"/></svg></span>Azuqueca de Henares</h3>
-          <a class="zoom" href="/assets/lillomon/grande/azuqueca.webp"><img src="/assets/lillomon/azuqueca-520.webp" srcset="/assets/lillomon/azuqueca-520.webp 520w, /assets/lillomon/azuqueca-840.webp 840w, /assets/lillomon/azuqueca-1280.webp 1280w" sizes="(min-width: 68rem) 31rem, (min-width: 48em) 46vw, 92vw" alt="Mapa del tramo de Azuqueca de Henares: Villanueva de la Torre, Alovera, Camino de los Tractores, Azuqueca de Henares y Lagunas de Azuqueca." width="840" height="630" loading="lazy"></a>
+          <h3><span class="num home-mark"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 10.5 3.5 4h5l3 6.5z"/></svg></span><span><span id="villanueva">Villanueva</span>, <span id="alovera">Alovera</span> y Azuqueca</span></h3>
+          <a class="zoom" href="/assets/lillomon/grande/azuqueca.webp"><img src="/assets/lillomon/azuqueca-520.webp" srcset="/assets/lillomon/azuqueca-520.webp 520w, /assets/lillomon/azuqueca-840.webp 840w, /assets/lillomon/azuqueca-1280.webp 1280w" sizes="(min-width: 68rem) 31rem, (min-width: 48em) 46vw, 92vw" alt="Mapa del tramo de Villanueva, Alovera y Azuqueca: Villanueva de la Torre, Alovera, Camino de los Tractores, Azuqueca de Henares y Lagunas de Azuqueca." width="840" height="630" loading="lazy"></a>
           <p>Pasado Meco se acaba Madrid y sigue el camino: el de los tractores, Villanueva, Alovera con su playa por hacer, y Azuqueca, con estación y lagunas.</p>
           <blockquote>AZUQUECA DE HENARES. Dicen que el nombre viene de «la callecita». Luego le pusieron un polígono, una estación y cuatro chimeneas. La callecita sigue.</blockquote>
         </li>
