@@ -279,6 +279,110 @@
    "time": "17:00",
    "competition": "LaLiga",
    "url": "https://www.atleticodemadrid.com/calendario-completo-primer-equipo/"
+  },
+  {
+   "id": "atletico-de-madrid-vs-osasuna",
+   "title": "Atlético de Madrid vs Osasuna",
+   "kind": "match",
+   "level": "busy",
+   "days": [
+    "2027-09-16"
+   ],
+   "either": false,
+   "time": "19:00",
+   "competition": "LaLiga",
+   "url": "https://www.atleticodemadrid.com/calendario-completo-primer-equipo/"
+  },
+  {
+   "id": "atletico-de-madrid-vs-real-madrid",
+   "title": "Atlético de Madrid vs Real Madrid",
+   "kind": "match",
+   "level": "max",
+   "days": [
+    "2027-09-20"
+   ],
+   "either": false,
+   "time": "16:15",
+   "competition": "LaLiga",
+   "url": "https://www.atleticodemadrid.com/calendario-completo-primer-equipo/"
+  },
+  {
+   "id": "atletico-de-madrid-vs-manchester-utd",
+   "title": "Atlético de Madrid vs Manchester Utd",
+   "kind": "match",
+   "level": "max",
+   "days": [
+    "2027-10-13"
+   ],
+   "either": false,
+   "time": "21:00",
+   "competition": "UEFA Champions League",
+   "url": "https://www.atleticodemadrid.com/calendario-completo-primer-equipo/"
+  },
+  {
+   "id": "atletico-de-madrid-vs-bayern-munich",
+   "title": "Atlético de Madrid vs Bayern Munich",
+   "kind": "match",
+   "level": "max",
+   "days": [
+    "2027-11-03"
+   ],
+   "either": false,
+   "time": "21:00",
+   "competition": "UEFA Champions League",
+   "url": "https://www.atleticodemadrid.com/calendario-completo-primer-equipo/"
+  },
+  {
+   "id": "atletico-de-madrid-vs-fc-barcelona",
+   "title": "Atlético de Madrid vs FC Barcelona",
+   "kind": "match",
+   "level": "max",
+   "days": [
+    "2027-11-08"
+   ],
+   "either": false,
+   "time": "21:00",
+   "competition": "LaLiga",
+   "url": "https://www.atleticodemadrid.com/calendario-completo-primer-equipo/"
+  },
+  {
+   "id": "atletico-de-madrid-vs-viking",
+   "title": "Atlético de Madrid vs Viking",
+   "kind": "match",
+   "level": "max",
+   "days": [
+    "2027-11-25"
+   ],
+   "either": false,
+   "time": "21:00",
+   "competition": "UEFA Champions League",
+   "url": "https://www.atleticodemadrid.com/calendario-completo-primer-equipo/"
+  },
+  {
+   "id": "atletico-de-madrid-vs-betis",
+   "title": "Atlético de Madrid vs Betis",
+   "kind": "match",
+   "level": "busy",
+   "days": [
+    "2027-12-06"
+   ],
+   "either": false,
+   "time": "21:00",
+   "competition": "LaLiga",
+   "url": "https://www.atleticodemadrid.com/calendario-completo-primer-equipo/"
+  },
+  {
+   "id": "atletico-de-madrid-vs-valencia",
+   "title": "Atlético de Madrid vs Valencia",
+   "kind": "match",
+   "level": "busy",
+   "days": [
+    "2027-12-13"
+   ],
+   "either": false,
+   "time": "14:00",
+   "competition": "LaLiga",
+   "url": "https://www.atleticodemadrid.com/calendario-completo-primer-equipo/"
   }
  ]
 }
